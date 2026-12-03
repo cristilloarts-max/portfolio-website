@@ -1,445 +1,533 @@
-<!DOCTYPE html>
-<!--
-  ============================================================
-  ABOUT PAGE — Andre Cristillo
-  Standalone read-more page reached from the home page's About
-  section ("Find out more") and the nav. Shares the site theme:
-  oil-fluid background, dot cursor, and the reveal-on-scroll copy.
-  EDIT the bio copy inside <main>.
-  ============================================================
--->
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About — Andre Cristillo</title>
-  <meta name="description" content="Commercial product renders by Andre Cristillo — photo manipulation and AI-assisted rendering." />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>About Andre Cristillo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="About Andre Cristillo, graphic designer in Toronto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--wall:#ecebe7;--floor:#d5d4cf;--bg:#f2f1ee;--ink:#151515;--soft:#5d5c58;--line:#cfcec8;--sel:#ff5b1f;--card:#fbfbf9}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Archivo",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+[hidden]{display:none!important}
+.in{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto;position:relative}
+h1,h2,h3{font-stretch:125%;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,48px)}
+h3{font-size:19px;font-stretch:112%}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sel);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:600 15px/1 "Archivo",sans-serif;text-decoration:none;border:1.5px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;transition:background .3s,border-color .3s,color .3s}
+.btn.ghost{background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--ink)}
+.btn:hover{background:var(--sel);border-color:var(--sel);color:#fff}
+.magnet{will-change:transform}
+section{padding-block:clamp(64px,9vw,120px)}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 32px;margin-bottom:34px}
+.head p{color:var(--soft);max-width:34em}
+.eyebrow{font-size:14px;color:var(--soft)}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+/* asterisk cursor */
+#cur{position:fixed;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;pointer-events:none;z-index:200;opacity:0;transition:opacity .2s,width .25s,height .25s,margin .25s}
+#cur.big{width:40px;height:40px;margin:-20px 0 0 -20px}
+#cur svg{width:100%;height:100%;display:block}
+html.custom-cursor,html.custom-cursor *{cursor:none!important}
 
-  <style>
-    :root {
-      --ink:    #FFFFFF;
-      --muted:  rgba(255,255,255,0.62);
-      --accent: #D91842;
-      --line:   rgba(255,255,255,0.16);
-      --font-display: "Space Grotesk", sans-serif;
-      --font-body:    "Inter", sans-serif;
-      --maxw: 1160px;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: var(--font-body); color: var(--ink); line-height: 1.55;
-           background: #121212; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--wall);z-index:40}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--wall) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;height:64px}
+.mark{display:flex;align-items:center;text-decoration:none}
+.mark .logo{height:42px;width:auto;display:block}
+.mark .logo [data-ast]{transform-box:fill-box;transform-origin:center;transition:transform .8s cubic-bezier(.2,.9,.3,1.3)}
+.mark:hover .logo [data-ast]{transform:rotate(120deg)}
+.mark .logo .lg-1{fill:var(--ink)}
+nav{display:flex;gap:24px;margin-left:auto;font-size:15px}
+nav a{color:var(--soft);text-decoration:none;display:inline-block}
+nav a:hover,nav a[aria-current=page]{color:var(--ink)}
+nav a[aria-current=page]{font-weight:600}
+.status{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);white-space:nowrap}
+.status i{width:8px;height:8px;border-radius:50%;background:#2fa84f;box-shadow:0 0 0 4px #2fa84f22}
+.bar .btn{min-height:40px;padding:0 16px;font-size:14px}
+.menu{display:none}
 
-    /* background layers */
-    #fluid { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; display: block; pointer-events: none; }
-    .veil  { position: fixed; inset: 0; z-index: -1; pointer-events: none;
-             background: radial-gradient(120% 90% at 50% 0%, rgba(0,0,0,0.0), rgba(0,0,0,0.35)); }
+/* footer: the studio floor */
+footer{position:relative;height:280px;background:linear-gradient(180deg,var(--bg) 0%,var(--wall) 30%,var(--floor) 100%);overflow:hidden;touch-action:pan-y}
+footer canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.floorline{position:absolute;left:0;right:0;bottom:62px;height:1px;background:color-mix(in srgb,var(--ink) 18%,transparent);pointer-events:none}
+.fbar{position:absolute;left:0;right:0;bottom:0;height:62px;display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;font-size:14px;color:var(--soft);z-index:2}
+.fbar .soc{display:flex;gap:20px;margin-left:auto}
+.fbar a{text-decoration:none;display:inline-block}
+.fbar a:hover{color:var(--sel)}
 
-    /* custom dot cursor */
-    .cursor-dot { position: fixed; top: 0; left: 0; width: 9px; height: 9px; border-radius: 50%;
-                  background: var(--accent); z-index: 9999; pointer-events: none;
-                  transform: translate(-50%,-50%); transition: opacity 0.2s ease; will-change: transform; }
-    html.hide-cursor, html.hide-cursor * { cursor: none !important; }
+@media (max-width:1000px){.status{display:none}}
+@media (max-width:760px){
+  nav{display:none}
+  .menu{display:inline-flex;margin-left:auto;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font:600 14px "Archivo",sans-serif;color:var(--ink);align-items:center}
+  header.open nav{display:flex;position:absolute;left:0;right:0;top:64px;flex-direction:column;gap:0;background:var(--wall);border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 16px}
+  header.open nav a{padding:12px 0;font-size:18px;color:var(--ink);border-bottom:1px solid var(--line)}
+  .bar>.btn{display:none}
+}
+@media (max-width:600px){
+  .mark .logo{height:34px}
+  .fbar{height:auto;padding-block:12px}
+  .fbar .soc{margin-left:0}
+  .floorline{bottom:84px}
+  footer{height:310px}
+}
 
-    a { color: inherit; text-decoration: none; }
-    h1,h2,h3 { font-family: var(--font-display); line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; }
-    .wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: 28px; }
+/* ===== a little life, kept quiet ===== */
+/* paper grain over the whole site */
+body::after{content:"";position:fixed;inset:0;z-index:150;pointer-events:none;opacity:.07;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* orange reading line under the header */
+header::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--sel);transform-origin:left;transform:scaleX(var(--read,0));transition:transform .15s linear}
+/* the availability dot breathes */
+.status i{animation:breathe 2.8s ease-in-out infinite}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 3px #2fa84f22}50%{box-shadow:0 0 0 7px #2fa84f14}}
+/* a soft light sweep across buttons */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.btn:hover::after{transform:translateX(120%)}
+/* tiny orange mark beside section titles */
+.tick{display:inline-block;width:.42em;height:.42em;margin-left:.22em;vertical-align:.52em;color:var(--sel);animation:spin 14s linear infinite}
+.tick svg{width:100%;height:100%;display:block}
+h2:hover .tick{animation-duration:2.4s}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* faint marks drifting in the margins of each section */
+section{position:relative;overflow-x:clip}
+.deco{position:absolute;pointer-events:none;z-index:0;color:var(--ink);opacity:.045;will-change:transform}
+.deco svg{width:100%;height:100%;display:block;animation:spin var(--spin,60s) linear infinite}
+.svc .deco{color:var(--sel);opacity:.09}
+section>.wrap{z-index:1}
+/* things rise in gently as they come into view */
+html.rise-on .rise{transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+html.rise-on .rise:not(.risen){opacity:0;transform:translateY(22px)}
+@media (prefers-reduced-motion:reduce){.status i,.tick,.deco svg{animation:none}html.rise-on .rise:not(.risen){opacity:1;transform:none}.btn::after{display:none}}
 
-    /* header */
-    header { position: sticky; top: 0; z-index: 20; background: rgba(18,18,18,0.55); backdrop-filter: blur(10px);
-             border-bottom: 1px solid var(--line); }
-    nav { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-    .logo { font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; }
-    .back { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-    .back:hover { color: var(--ink); }
+html.lock,html.lock body{overflow:hidden}
+.run{position:relative;height:320svh;background:linear-gradient(180deg,var(--wall),var(--bg))}
+.stage{position:sticky;top:calc(64px + env(safe-area-inset-top,0px));height:calc(100svh - 64px);overflow:hidden}
+:root{--ch:min(calc(100svh - 64px - 64px),780px)}
+.cardwrap{position:absolute;left:50%;top:50%;width:calc(var(--ch)*5/7);height:var(--ch);transform:translate(-50%,-50%);will-change:transform;z-index:2}
+.gyro{position:relative;width:100%;height:100%;perspective:1600px}
+.pcard{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.3,.7,.2,1),filter .9s ease;border:0;padding:0;background:none;font:inherit;color:inherit;display:block}
+.pcard.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:22px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 50px 90px -40px #000a;text-align:left;transition:transform 1.1s cubic-bezier(.3,.7,.2,1)}
+.pcard.flip .front{transform:rotateY(180deg)}
+.back{transform:rotateY(-180deg)}
+.pcard.flip .back{transform:rotateY(0deg)}
+.front{background:var(--ink);color:#fff;padding:clamp(12px,1.6vh,18px);display:flex;flex-direction:column}
+.front .ph{flex:1;border-radius:12px;overflow:hidden;position:relative;background:#ddd}
+.front .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.front .num{position:absolute;right:16px;top:8px;font-size:clamp(64px,11vh,120px);font-weight:900;font-stretch:125%;color:var(--sel);line-height:1}
+.front .nm{display:flex;justify-content:space-between;align-items:end;gap:12px;padding:18px 8px 8px}
+.front .nm b{font-size:clamp(26px,4.4vh,42px);font-stretch:125%;font-weight:800;line-height:1}
+.front .nm small{font-size:14px;color:#c9c8c2;text-align:right}
+.back{background:var(--card);border:2px solid var(--ink);padding:clamp(20px,3.4vh,34px);display:flex;flex-direction:column;gap:clamp(12px,2vh,20px)}
+.back .top{display:flex;justify-content:space-between;align-items:center}
+.back .top b{font-size:clamp(20px,3vh,28px);font-stretch:125%;font-weight:800}
+.back .top span{font-size:clamp(26px,4vh,38px);font-weight:900;font-stretch:125%;color:var(--sel)}
+.back .line{font-size:15px;color:var(--soft)}
+.back dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 18px;font-size:clamp(13px,1.7vh,15px);border-top:1px solid var(--line);padding-top:14px}
+.back dt{color:var(--soft)}.back dd{margin:0;font-weight:600}
+.back .foot{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--soft)}
+.back .foot svg{width:20px;height:20px;color:var(--sel)}
+.pcard .glare{position:absolute;inset:0;border-radius:22px;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,20%),#ffffff55,transparent 46%);mix-blend-mode:soft-light;opacity:0;transition:opacity .4s}
+.gyro:hover .glare{opacity:1}
 
-    /* ===== CAROUSEL (top of page) ===== */
-    .stage { padding-top: 26px; }
-    .stage-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
-    .stage-head .eyebrow { font-family: var(--font-display); font-size: 0.74rem; letter-spacing: 0.14em;
-                           text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-    .stage-head h1 { font-size: clamp(1.8rem, 5vw, 3.2rem); }
-    .stage-hint { font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+/* first visit: blurred until clicked */
+.pcard.locked{filter:blur(18px) saturate(.5) brightness(1.05)}
+.pulse{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;color:var(--sel);pointer-events:none;opacity:0;transition:opacity .4s}
+.pulse svg{width:100%;height:100%;display:block;animation:pulse 2.4s ease-in-out infinite}
+.gyro.locked .pulse{opacity:1}
+@keyframes pulse{0%,100%{transform:scale(.85) rotate(0)}50%{transform:scale(1.08) rotate(60deg)}}
+.pcard.shake{animation:shake .6s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes shake{10%,90%{transform:translateX(-2px) rotate(-1deg)}20%,80%{transform:translateX(4px) rotate(2deg)}30%,50%,70%{transform:translateX(-8px) rotate(-3deg)}40%,60%{transform:translateX(8px) rotate(3deg)}}
+.pcard.pop{animation:pop .7s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes pop{0%{transform:scale(.94)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
 
-    .carousel-wrap { position: relative; width: 100%; height: 74vh; min-height: 460px; overflow: hidden;
-                     display: flex; align-items: center; cursor: grab; touch-action: pan-y; }
-    .carousel-wrap.dragging { cursor: grabbing; }
-    /* soft fades on the left/right edges */
-    .carousel-wrap::before, .carousel-wrap::after { content: ""; position: absolute; top: 0; bottom: 0; width: 12vw; z-index: 3; pointer-events: none; }
-    .carousel-wrap::before { left: 0;  background: linear-gradient(90deg, #121212, rgba(18,18,18,0)); }
-    .carousel-wrap::after  { right: 0; background: linear-gradient(270deg, #121212, rgba(18,18,18,0)); }
+/* the story beside the card */
+.story{position:absolute;right:max(5vw,16px);top:50%;transform:translateY(-50%);width:min(46vw,560px);z-index:1}
+.s-item{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.s-item.on{opacity:1;transform:none}
+.story h1{font-size:clamp(38px,4.8vw,64px);margin-top:8px}
+.story p{margin-top:16px;color:var(--soft);font-size:17px;max-width:32em}
+.story .lead{color:var(--ink);font-size:clamp(18px,1.6vw,21px)}
+.story .facts{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;font-size:15px}
+.story .facts div{border-top:1px solid var(--line);padding-top:10px}
+.story .facts b{display:block}
+.story .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 
-    .carousel-track { display: flex; gap: 26px; will-change: transform; padding: 10px 26px; align-items: center; }
-    .card { flex: 0 0 auto; height: clamp(300px, 56vh, 520px); border-radius: 16px; line-height: 0;
-            overflow: hidden; border: 1px solid var(--line); background: #0c0c10; position: relative;
-            transition: transform 0.3s ease, box-shadow 0.3s ease; }
-    .card img { height: 100%; width: auto; display: block; pointer-events: none; -webkit-user-drag: none; user-select: none; }
-    .card:hover { transform: translateY(-10px); box-shadow: 0 24px 60px rgba(0,0,0,0.55); border-color: rgba(217,24,66,0.5); }
-    .card.placeholder { width: clamp(220px, 24vw, 320px); aspect-ratio: 5 / 7; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; line-height: 1.2;
-                        background: radial-gradient(120% 80% at 50% 0%, rgba(217,24,66,0.16), rgba(12,12,16,0.95)); }
-    .card.placeholder span { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; }
-    .card.placeholder em { font-style: normal; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:150}
 
-    /* ===== project info below the carousel ===== */
-    .info { padding: 64px 0 96px; }
-    .info .eyebrow { font-family: var(--font-display); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
-    .info p { color: var(--muted); font-size: 1.1rem; max-width: 620px; }
-    .info .lead { color: var(--ink); font-family: var(--font-display); font-weight: 500; line-height: 1.32;
-                  letter-spacing: -0.01em; font-size: clamp(1.2rem, 2.4vw, 1.7rem); max-width: 760px; }
-    .info .process-eyebrow { margin-top: 44px; }
-    .info .tags { margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap; }
-    .info .tags span { font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: 6px 12px; border-radius: 6px; }
+/* phones and narrow windows: card first, story below, no scroll scrubbing */
+@media (max-width:860px){
+  .run{height:auto;padding-bottom:64px}
+  .stage{position:relative;top:0;height:auto;overflow:visible;display:flex;flex-direction:column;align-items:center;gap:40px;padding:28px max(5vw,16px) 0}
+  :root{--ch:min(calc(100svh - 140px),calc(88vw*7/5),640px)}
+  .cardwrap{position:relative;left:auto;top:auto;transform:none}
+  .story{position:relative;right:auto;top:auto;transform:none;width:100%}
+}
+@media (max-width:600px){.story .facts{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.pcard,.face,.s-item{transition:none}.pulse svg{animation:none}.pcard.shake,.pcard.pop{animation:none}}
 
-    footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 0.8rem; }
+/* designed card faces */
+.face>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.front,.back{padding:0;border:0;background:#f4f3f0}
 
-    /* ===== ABOUT HERO: portrait left, name + role right ===== */
-    .about-hero { display: grid; grid-template-columns: auto 1fr; gap: clamp(30px, 6vw, 78px);
-                  align-items: center; min-height: calc(100vh - 60px); padding: 80px 0 60px; }
-    .portrait img { width: clamp(300px, 40vw, 520px); height: auto; display: block; border-radius: 16px; }
-    .who h1 { font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1.0; color: var(--ink); }
-    .who .role { color: var(--accent); font-family: var(--font-display); font-weight: 600;
-                 font-size: clamp(1.1rem, 2.6vw, 1.8rem); letter-spacing: 0.01em; margin-top: 12px; }
-    @media (max-width: 720px) {
-      .about-hero { grid-template-columns: 1fr; justify-items: center; text-align: center;
-                    gap: 28px; min-height: 0; padding-top: 44px; }
-      .portrait img { width: min(80vw, 380px); }
-    }
+/* ===== holographic foil ===== */
+@property --hx{syntax:"<percentage>";inherits:true;initial-value:50%}
+@property --hy{syntax:"<percentage>";inherits:true;initial-value:50%}
+.pcard{--hx:50%;--hy:50%;--ho:.32;--rim:clamp(7px,1.1vh,11px)}
+.pcard:not(:hover):not(.shake):not(.pop){animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{0%{--hx:30%;--hy:35%}100%{--hx:70%;--hy:65%}}
+.face{padding:var(--rim);border:0;background:
+  linear-gradient(115deg,transparent 0 calc(var(--hx) - 22%),rgba(255,255,255,.85) var(--hx),transparent calc(var(--hx) + 22%)),
+  linear-gradient(115deg,#ffb59a,#ffe6a3,#b9f3d6,#a9d8ff,#d4b8ff,#ffb3dc,#ffb59a,#ffe6a3,#b9f3d6);
+  background-size:100% 100%,320% 320%;background-position:0 0,var(--hx) var(--hy);
+  box-shadow:0 50px 90px -40px #000a,inset 0 0 0 1px rgba(255,255,255,.6)}
+.face>img{inset:var(--rim);width:calc(100% - 2*var(--rim));height:calc(100% - 2*var(--rim));border-radius:14px}
+/* foil sheen on the art: faint rainbow plus a soft light band, blended so the design stays the star */
+.face::after{content:"";position:absolute;inset:var(--rim);border-radius:14px;pointer-events:none;
+  background:
+    linear-gradient(115deg,transparent calc(var(--hx) - 26%),rgba(255,255,255,.5) var(--hx),transparent calc(var(--hx) + 26%)),
+    repeating-linear-gradient(115deg,#ff9a9a 0,#ffe08a 6%,#9ff0c4 12%,#8fd0ff 18%,#c6a4ff 24%,#ff9ad6 30%,#ff9a9a 36%);
+  background-size:100% 100%,260% 260%;background-position:0 0,var(--hx) var(--hy);
+  mix-blend-mode:soft-light;opacity:var(--ho);transition:opacity .4s}
+/* fine glitter */
+.face::before{content:"";position:absolute;inset:var(--rim);border-radius:14px;pointer-events:none;z-index:1;
+  background-image:radial-gradient(circle,rgba(255,255,255,.9) 0 .6px,transparent 1.2px);background-size:7px 7px;
+  background-position:calc(var(--hx) * .2) calc(var(--hy) * .2);mix-blend-mode:overlay;opacity:calc(var(--ho) * .5)}
+.pcard.sweep .face::after{animation:sweep 1.2s ease-out}
+@keyframes sweep{0%{opacity:.75}100%{opacity:var(--ho)}}
+.pcard .glare{display:none}
+@media (prefers-reduced-motion:reduce){.pcard:not(:hover){animation:none}.pcard.sweep .face::after{animation:none}}
 
-    /* ===== BIO: one centred paragraph ===== */
-    .about-copy { text-align: center; padding: 20px 0 64px; }
-    .about-copy p { max-width: 880px; margin: 0 auto; color: var(--muted);
-                    font-size: clamp(1.05rem, 1.8vw, 1.25rem); line-height: 1.72; }
-
-    /* ===== QUIZ ===== */
-    .quiz { text-align: center; padding: 20px 0 110px; }
-    .quiz .eyebrow { font-family: var(--font-display); font-size: 0.74rem; letter-spacing: 0.14em;
-                     text-transform: uppercase; color: var(--accent); margin-bottom: 36px; }
-    .quiz-card { max-width: 780px; margin: 0 auto; transition: opacity 0.4s ease; }
-    .quiz-card.out { opacity: 0; }
-    .quiz-q { font-family: var(--font-display); font-weight: 600; color: var(--ink);
-              font-size: clamp(1.3rem, 3vw, 2rem); line-height: 1.2; margin-bottom: 28px; }
-    .quiz-answers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .answer { appearance: none; width: 100%; text-align: center; cursor: pointer;
-              font-family: var(--font-display); font-size: 1.05rem; color: var(--ink);
-              background: transparent; border: 1px solid var(--line); border-radius: 12px; padding: 17px 18px;
-              transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
-    .answer:hover { border-color: var(--ink); }
-    .answer.locked { pointer-events: none; }
-    .answer.correct { color: #43c46a; border-color: #43c46a; animation: flashGreen 0.55s ease; background: rgba(67,196,106,0.12); }
-    .answer.wrong { color: var(--accent); border-color: var(--accent); text-decoration: line-through;
-                    text-decoration-thickness: 2px; animation: flashRed 0.55s ease; background: rgba(217,24,66,0.10); }
-    @keyframes flashGreen { 0% { background: rgba(67,196,106,0); } 35% { background: rgba(67,196,106,0.4); } 100% { background: rgba(67,196,106,0.12); } }
-    @keyframes flashRed   { 0% { background: rgba(217,24,66,0); } 35% { background: rgba(217,24,66,0.38); } 100% { background: rgba(217,24,66,0.10); } }
-    @media (max-width: 620px) { .quiz-answers { grid-template-columns: 1fr; } }
-    @media (prefers-reduced-motion: reduce) { .answer.correct, .answer.wrong { animation: none; } }
-
-    /* ===== full-screen lightbox ===== */
-    .lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(7,7,9,0.92); backdrop-filter: blur(10px);
-                display: flex; align-items: center; justify-content: center; padding: 6vh 6vw;
-                opacity: 0; pointer-events: none; transition: opacity 0.35s ease; }
-    .lightbox.open { opacity: 1; pointer-events: auto; }
-    .lightbox .frame { display: inline-block; line-height: 0; border-radius: 18px; overflow: hidden; border: 1px solid var(--line);
-                       box-shadow: 0 30px 90px rgba(0,0,0,0.65); transform: scale(0.94); transition: transform 0.35s ease; }
-    .lightbox.open .frame { transform: scale(1); }
-    .lightbox .frame img { display: block; max-height: 86vh; max-width: min(92vw, 600px); width: auto; height: auto; background: #0c0c10; }
-    .lightbox .frame.placeholder { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
-                       background: radial-gradient(120% 80% at 50% 0%, rgba(217,24,66,0.18), rgba(12,12,16,0.96)); }
-    .lightbox .frame.placeholder span { font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; }
-    .lightbox .frame.placeholder em { font-style: normal; font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-    .lightbox .close { position: absolute; top: 22px; right: 26px; width: 42px; height: 42px; border-radius: 50%;
-                       border: 1px solid var(--line); background: rgba(255,255,255,0.04); color: var(--ink);
-                       font-size: 1.2rem; display: flex; align-items: center; justify-content: center; }
-    .lightbox .close:hover { border-color: var(--accent); color: var(--accent); }
-
-    /* scroll reveal: fade + slide in from the right, with a subtle bounce */
-    .reveal-r { opacity: 0; transform: translateX(48px);
-                transition: opacity 0.7s ease, transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1); }
-    .reveal-r.in { opacity: 1; transform: translateX(0); }
-    .reveal-r.d1 { transition-delay: 0.08s; }
-    .reveal-r.d2 { transition-delay: 0.16s; }
-    .reveal-r.d3 { transition-delay: 0.24s; }
-
-    @media (max-width: 640px) {
-      .stage-hint { display: none; }
-      .carousel-wrap { height: 60vh; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .card { transition: none; }
-      .reveal-r { opacity: 1; transform: none; transition: none; }
-    }
-  </style>
+</style>
 </head>
-
 <body>
-  <div class="cursor-dot" id="cursor" aria-hidden="true"></div>
-  <canvas id="fluid"></canvas>
-  <div class="veil"></div>
-
-  <header>
-    <nav class="wrap">
-      <a href="index.html" class="logo">Andre Cristillo</a>
-      <a href="index.html" class="back">← Back</a>
-    </nav>
-  </header>
-
-  <main>
-    <!-- ===== HERO: portrait left, name + role right ===== -->
-    <section class="about-hero wrap">
-      <div class="portrait reveal-r">
-        <img src="Andre.png" alt="Portrait of Andre Cristillo" />
-      </div>
-      <div class="who reveal-r d1">
-        <h1>Andre Cristillo</h1>
-        <p class="role">Graphic Designer</p>
-      </div>
-    </section>
-
-    <!-- ===== BIO: one centred paragraph ===== -->
-    <!-- EDIT: your story. -->
-    <section class="about-copy wrap">
-      <p class="reveal-r">I'm a graphic designer based in Canada who loves building brands and digital experiences that feel considered, playful, and human. My work spans branding, UI/UX, and product visualization, and I care about the details that make a design feel complete — type set with intention, layouts with rhythm, and visuals that carry a brand's personality. Outside of design, you'll usually find me on the ice, gaming with friends, or teaching myself something new.</p>
-    </section>
-
-    <!-- ===== GAME: multiple-choice, random order, auto-advance ===== -->
-    <section class="quiz wrap">
-      <p class="eyebrow reveal-r">A quick game</p>
-      <div class="quiz-card" id="quizCard">
-        <p class="quiz-q" id="quizQ"></p>
-        <div class="quiz-answers" id="quizA"></div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="wrap">
-    <span>&copy; <span id="year"></span> Andre Cristillo. Built by hand.</span>
-  </footer>
-
-  <!-- ========================================================
-       1) REVEAL ON SCROLL + YEAR
-       ======================================================== -->
-  <script>
-
-  /* reveal text on scroll: fade + slide in from the right */
-  (function () {
-    const els = document.querySelectorAll(".reveal-r");
-    if (!els.length) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
-      els.forEach(el => el.classList.add("in")); return;
-    }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { threshold: 0.2 });
-    els.forEach(el => io.observe(el));
-  })();
-
-  /* ===== multiple-choice game =====
-     Questions appear in random order; answers are shuffled each time.
-     On answer: correct flashes green, wrong ones flash red with a
-     strike-through, then it fades and the next question pops up.
-     EDIT questions below — mark the right option with correct:true. */
-  (function () {
-    const QUIZ = [
-      { q: "Which hand am I?",                     a: [{t:"Left-handed",c:true},{t:"Right-handed"},{t:"Ambidextrous"}] },
-      { q: "What sport do I play?",                a: [{t:"Soccer"},{t:"Hockey",c:true},{t:"Baseball"}] },
-      { q: "What is my favourite music genre?",    a: [{t:"Rock"},{t:"Metal",c:true},{t:"Pop"}] },
-      { q: "What is my favourite video game genre?", a: [{t:"Indie",c:true},{t:"FPS"},{t:"Sports"}] },
-      { q: "What is my background?",               a: [{t:"Italian-Canadian",c:true},{t:"Irish-Canadian"},{t:"French-Canadian"}] },
-      { q: "What pets do I have?",                 a: [{t:"Two dogs"},{t:"A dog and a cat",c:true},{t:"Two cats"}] },
-      { q: "What am I teaching myself?",           a: [{t:"Web development"},{t:"Video game development",c:true},{t:"Music production"}] },
-      { q: "What is my current hobby?",            a: [{t:"Photography"},{t:"3D Printing",c:true},{t:"Woodworking"}] }
-    ];
-
-    const card = document.getElementById("quizCard");
-    const qEl  = document.getElementById("quizQ");
-    const aEl  = document.getElementById("quizA");
-    if (!card || !qEl || !aEl) return;
-
-    const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-
-    let order = [];
-    let advanceT = null;
-
-    function nextQuestion() {
-      if (order.length === 0) order = shuffle(QUIZ.map((_, i) => i));
-      render(QUIZ[order.shift()]);
-    }
-
-    function render(item) {
-      qEl.textContent = item.q;
-      aEl.innerHTML = "";
-      const answers = shuffle(item.a);
-      const buttons = [];
-      answers.forEach((ans) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "answer";
-        b.textContent = ans.t;
-        b.addEventListener("click", () => reveal(buttons, answers), { once: true });
-        aEl.appendChild(b);
-        buttons.push(b);
-      });
-    }
-
-    function reveal(buttons, answers) {
-      buttons.forEach((b, i) => {
-        b.classList.add("locked");
-        b.classList.add(answers[i].c ? "correct" : "wrong");
-      });
-      clearTimeout(advanceT);
-      advanceT = setTimeout(() => {
-        card.classList.add("out");                 // fade current away
-        setTimeout(() => {
-          nextQuestion();                          // build the next one while hidden
-          requestAnimationFrame(() => card.classList.remove("out")); // fade it in
-        }, 450);
-      }, 1800);
-    }
-
-    nextQuestion();
-  })();
-
-  document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
-
-  <!-- ========================================================
-       2) OIL BACKGROUND  (same as the portfolio)
-       ======================================================== -->
-  <script>
-  (function () {
-    const canvas = document.getElementById("fluid");
-    const gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
-    if (!gl) { canvas.style.display = "none"; return; }
-
-    const FADE = 0.05, CUT_W = 2.5, CUT_SOFT = 12;
-    const trail = document.createElement("canvas");
-    const tctx = trail.getContext("2d");
-    function sizeTrail(){
-      trail.width = 512;
-      trail.height = Math.max(1, Math.round(512 * innerHeight / innerWidth));
-      tctx.fillStyle = "#000"; tctx.fillRect(0, 0, trail.width, trail.height);
-    }
-    sizeTrail();
-
-    let last = null;
-    addEventListener("pointermove", function(e){
-      const x = (e.clientX / innerWidth)  * trail.width;
-      const y = (e.clientY / innerHeight) * trail.height;
-      if (!last) last = { x, y };
-      const speed = Math.hypot(x - last.x, y - last.y);
-      const w = Math.max(0.6, CUT_W / (1 + speed * 0.18));
-      tctx.strokeStyle = "#fff"; tctx.lineWidth = w;
-      tctx.lineCap = "round"; tctx.lineJoin = "round";
-      tctx.shadowColor = "#fff"; tctx.shadowBlur = CUT_SOFT * (w / CUT_W);
-      tctx.beginPath(); tctx.moveTo(last.x, last.y); tctx.lineTo(x, y); tctx.stroke();
-      last = { x, y };
-    });
-
-    const vertSrc = `attribute vec2 aPos; void main(){ gl_Position = vec4(aPos,0.0,1.0); }`;
-    const fragSrc = `
-      precision highp float;
-      uniform vec2 uRes; uniform float uTime; uniform sampler2D uTrail; uniform vec2 uTexel;
-      const vec3  LIQUID    = vec3(0.0706, 0.0706, 0.0706);
-      const float FLOW_SPEED = 0.035;
-      const float WARP       = 1.9;
-      const float RIPPLES    = 6.0;
-      const float LINE_SOFT  = 0.30;
-      const float RIPPLE     = 0.05;
-      const float CUT_BEND   = 2.6;
-      float hash(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }
-      float noise(vec2 p){ vec2 i=floor(p), f=fract(p), u=f*f*(3.0-2.0*f);
-        return mix(mix(hash(i),hash(i+vec2(1,0)),u.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x), u.y); }
-      float fbm(vec2 p){ float v=0.0,a=0.5; for(int i=0;i<5;i++){ v+=a*noise(p); p*=1.9; a*=0.5; } return v; }
-      void main(){
-        vec2 uv = gl_FragCoord.xy / uRes;
-        vec2 tuv = vec2(uv.x, 1.0 - uv.y);
-        float aspect = uRes.x / uRes.y;
-        vec2 P = (uv - 0.5); P.x *= aspect;
-        float t = uTime * FLOW_SPEED;
-        float c  = texture2D(uTrail, tuv).r;
-        float cx = texture2D(uTrail, tuv + vec2(uTexel.x,0.0)).r - texture2D(uTrail, tuv - vec2(uTexel.x,0.0)).r;
-        float cy = texture2D(uTrail, tuv + vec2(0.0,uTexel.y)).r - texture2D(uTrail, tuv - vec2(0.0,uTexel.y)).r;
-        vec2 push = vec2(cx, cy) * CUT_BEND;
-        vec2 drift = vec2(0.03 * t, t);
-        vec2 q = vec2(fbm(P*1.7 + drift), fbm(P*1.7 + vec2(5.2,1.3) - drift));
-        vec2 r = vec2(fbm(P*1.7 + WARP*q + push + drift), fbm(P*1.7 + WARP*q - push + vec2(8.3,2.8)));
-        float field = fbm(P*1.7 + 2.0*r);
-        float bands = (field + length(r)*0.5) * RIPPLES + c * 3.0;
-        float tw = abs(fract(bands) - 0.5) * 2.0;
-        float line = smoothstep(0.0, LINE_SOFT, tw);
-        vec3 col = LIQUID * (0.9 + 0.2 * field);
-        float lift = (1.0 - line) * RIPPLE + c * 0.03;
-        col += lift;
-        gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+<div id="cur" aria-hidden="true"><svg viewBox="-55 -55 110 110"><path class="ast" fill="var(--sel)" stroke="#fff" stroke-width="5"/></svg></div>
+<header id="hdr">
+  <div class="in"><div class="wrap bar">
+    <a class="mark" href="index.html#top" aria-label="Cristillo Arts, home"><svg class="logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 557.92">
+  <defs>
+    <style>
+      .lg-1 {
+        fill: #231f20;
       }
-    `;
-    function compile(type, src){ const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); return s; }
-    const prog = gl.createProgram();
-    gl.attachShader(prog, compile(gl.VERTEX_SHADER, vertSrc));
-    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fragSrc));
-    gl.linkProgram(prog); gl.useProgram(prog);
-    const vbuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vbuf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(prog, "aPos");
-    gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const uRes = gl.getUniformLocation(prog, "uRes");
-    const uTime = gl.getUniformLocation(prog, "uTime");
-    const uTexel = gl.getUniformLocation(prog, "uTexel");
-    gl.uniform1i(gl.getUniformLocation(prog, "uTrail"), 0);
-    const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    function resize(){ const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(innerWidth*dpr); canvas.height = Math.floor(innerHeight*dpr);
-      gl.viewport(0,0,canvas.width,canvas.height); sizeTrail(); last = null; }
-    resize(); addEventListener("resize", resize);
-    const start = performance.now();
-    function frame(){
-      const t = (performance.now() - start) / 1000;
-      tctx.shadowBlur = 0; tctx.fillStyle = "rgba(0,0,0," + FADE + ")"; tctx.fillRect(0,0,trail.width,trail.height);
-      gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, trail);
-      gl.uniform2f(uRes, canvas.width, canvas.height);
-      gl.uniform1f(uTime, t);
-      gl.uniform2f(uTexel, 1/trail.width, 1/trail.height);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-      requestAnimationFrame(frame);
-    }
-    frame();
-  })();
-  </script>
 
-  <!-- ========================================================
-       3) DOT CURSOR  (same as the portfolio)
-       ======================================================== -->
-  <script>
-  (function () {
-    if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    const dot = document.getElementById("cursor");
-    if (!dot) return;
-    document.documentElement.classList.add("hide-cursor");
-    let tx = innerWidth/2, ty = innerHeight/2, x = tx, y = ty, px = x, py = y;
-    addEventListener("pointermove", (e) => { tx = e.clientX; ty = e.clientY; }, { passive: true });
-    addEventListener("mouseleave", () => dot.style.opacity = "0");
-    addEventListener("mouseenter", () => dot.style.opacity = "1");
-    function loop(){
-      x += (tx - x) * 0.35; y += (ty - y) * 0.35;
-      const dx = x - px, dy = y - py;
-      const speed = Math.min(Math.hypot(dx, dy), 60);
-      const angle = Math.atan2(dy, dx) * 180 / Math.PI;
-      const stretch = 1 + speed * 0.06, squash = 1 / (1 + speed * 0.04);
-      px = x; py = y;
-      dot.style.transform = "translate(" + x + "px," + y + "px) translate(-50%,-50%) rotate(" + angle + "deg) scale(" + stretch + "," + squash + ")";
-      requestAnimationFrame(loop);
-    }
-    loop();
-  })();
-  </script>
+      .lg-2 {
+        fill: #fff;
+      }
+    </style>
+  </defs>
+  <g>
+    <g>
+      <path d="M287.46,539.46l-9.05-.92,1.61,1.94c-4.91,1.32-9.11-.09-13.29-2.23l-6.32-3.25.18,1.43c.04.35-1.04.84-1.37.69l-9.47-4.31-6.9-1.98c-6.53-2.53-12.67-5.4-17.81-10.18l-5.61-5.22-1.73,1.13c-6.68-3.05-11.19-7.85-14.85-13.97l-6.03-13.57c-3.29-2.45-5.91-5.46-8.41-8.87l-.24,2.23c-6.27-4.63-10.29-10.56-13.31-17.47l-4.12-11.37-.92,2.08c-4.81-7.38-8.37-20.37-9.15-28.96l-1.2-13.35c-6.1-3.76-10.17-9.87-10.02-17.02l.24-11.74c.51-24.99-12.16-28.83-13.87-44.13-.91-8.1,2.29-15.86,9.2-20.12-.65-10.62-1.7-20.6-3.33-31.09-2.81-18.05-4.91-35.75-5.57-54.02-7.48-6.27-9.93-12.43-6.23-21.97-6.74-1.85-12.58-6.38-14.64-13.12-1.37-4.48-.37-9.39,3.38-12.1-1.01-4.32,1.02-9.41,3.26-9.81.55-.1,1.62.39,2.35.76-.46-3.06-.15-6.08.45-9.74-5.22,2.05-3.48,8.5-9.98,8.16-5.99-10.86.95-25.17,12.67-28.51-1.65-9.29,3.24-17.73,12.16-20.52.77-9.97,6.08-17.58,16.16-19.4,1.37-12.49,9.12-23.54,21.66-25.89,3.55-9.23,13.32-13.69,22.7-11.45,1.7.41,3.39.58,5.15.59,5.2-10.43,12.7-15.97,24.44-14.43l6.02.79c10.94-13.67,30.98-13.35,47.29-8.24,4.87-12.15,13.54-19.73,26.96-20.02,8.56-.19,16.07,3.42,22.42,9.16,2,1.21,4.98-.36,6.9-1.23,9.05-4.14,18.79-1.99,25.01,5.54,3.52,4.26,5.68,9.11,7.04,14.59,13.77-5.34,29.16-2.74,35.49,10.51,2.41,5.05,3.3,10.57,3.33,15.99,8.03-1.71,16.42-1.17,22.17,4.05,4.59,4.17,6.67,9.82,7.77,15.84,1.23,6.73,2.67,9.45,8.89,11.64,9.96,3.5,16.75,12.32,17.4,22.92l-.35,11.4c-.11,3.61-.22,7.76,2.14,10.68,5.16,6.38,10.28,13.94,8.61,22.07-.84,0-1.59-.53-2.84-1.36l4.08,13.55c5.23,17.38-.09,21.09,1.47,30.94,1.72,10.87.37,20.98-1.79,31.63-1.38,6.81-.95,13.71-1.6,20.68,9.67-.43,17.85,4.57,22.52,12.86,3.2,5.7,4.41,11.84,5.14,18.35,1.38,12.32-.86,23.94-6.5,34.96-4.42,8.64-6.91,17.54-8.09,27.18-.76,6.16-2.25,11.9-5.48,17.07-4.55,7.27-12.49,10.9-21.04,9.51-3.68-.6-6.7-2.19-10.23-3.76l-2.11,21.22c-.8,8.01-1.82,15.61-4.71,23.31l-1.21-1.9-.42.2c.09,7.09-1.57,13.62-5.86,19.11l-.9.9c-.23.23-.82-.35-1.3-.83-3.32,6.35-8.48,11.67-15.18,14.95l-10.52,5.15c-2.75,1.35-5.3,3.13-7.25,5.46l-7.82,9.36c-2.15,2.58-4.6,4.33-7.64,6.39l-.27-2.38-6.4,6.68c-2.88,3-5.93,5.95-9.89,6.84-.15-.4-.51-1.71-.72-1.57l-1.47.98c-3.98,3.79-8.56,7.52-13.45,10.39l-10.02,3.84c-4.05,1.55-7.05,5.27-11.63,6.14l-.76-1.61-4.15,2.86c-3.88,2.68-9.77,5.23-10.45,4.15l-1.11-1.75-5.18,2.44c-4.16,1.96-9.3,3.35-9.36,2.12l-.05-.99-6.21,1.36c-2.72.6-5.83,1.88-8.89,1.57ZM296.8,58.37c2.23-2.27,4.84-4,7.53-5.72,5.78-3.68,12.61-4.39,18.85-1.2s10.88,8.25,13.3,15.02c.5-4.69-1.07-9.34-3.86-13.5,7.48-2.24,14.14,1.48,18.65,7.12-1.85-7.29-8.76-13.95-15.63-12.7l-7.18,1.3-6.48-4.82c-10.63-6.04-23.43-2.01-28.74,9.11-1.55,3.25-3.08,6.43-6.6,8.07l-7.9,3.66,8.16.57c-9.31,5.84-13.31,12.72-13.34,23.79,4.98-14.72,19.42-24.4,35.19-22.77-5-3.17-10.55-3.38-16.98-2.81l5.03-5.12ZM362.26,70.07c2.08-10.8-1.45-20.73-12.42-23.33,2.57,1.88,4.32,4.2,6.21,6.66,3.77,4.94,5.53,10.03,6.21,16.67ZM245,76.96c-4.41-.89-7.34.63-11.49,1.61,3.19-6.13,10.28-11.08,16.76-11.49l-2.14-1.65c6.31-2.97,12.41-2.63,19.09-1.58-9.44-6.86-21.02-6.29-29.17,1.97-.96.97-2.41,1.81-3.77,1.81-10.05-.04-18.75,6.46-23.12,15.48,5.83-5.71,13.6-8.31,21.13-4.59-8.54,6.64-10.96,17.05-7.14,25.97-.31-13.37,7.92-24.03,19.84-27.54ZM383.12,88.78c5.84-2.97,11.25-2.95,16.01.8.57-4.68.11-9.19-2.25-13.34-4.12-7.24-12.94-10.57-20.6-6.95-5.03,2.38-8.83,6.89-10.25,12.44,3.91-4.76,8.9-8.01,14.92-7.5,5.33.45,10.58,3.51,13.21,8.85-4.97-.59-8.87,1.93-11.03,5.69ZM167.64,123.73c4.52-.24,8.07-2.29,10.86-4.65-.58-4.11-1.04-8.03-.77-12,.88-12.8,14.29-19.64,26.68-16.3-5.61-4.21-12.3-4.58-19.33-3.12,1.09-2.92,2.82-4.74,5.22-6.86-4.53,1.19-7.9,4.45-9.98,8.85-9.73,3.23-16.6,11.89-16.78,22.42,2.32-6.7,6.28-12.19,12.98-15.02-2.28,5.9-2.79,11.36-.66,17.01-1.51,2.09-3.17,3.96-5.11,5.53l-3.12,4.14ZM455.14,137.36c-.46-3.7-2.22-6.23-4.06-8.96-2.18-1.78-4.55-3-7.22-4.03-10.95-4.23-11.41-11.13-13.54-20.7-1.37-6.16-6.53-10.37-12.81-9.67,6.94,1.71,10.28,7.27,10.69,14.66.3,5.28,2.04,10.48,5.91,14.21,6.09,5.87,15.87,3.58,21.04,14.49ZM218.49,128.08c-11.5-4.12-20.53-14.9-20.91-26.46-2.32,6.61-1.25,14.32,3.57,19.39s11.13,6.97,17.34,7.07ZM339.97,122.23c-4.26-4.6-6.95-10.17-8.9-16.99-.58,6.6,2.5,13.21,8.9,16.99ZM248.24,122.63c-7.18-4-11.31-9.87-14.21-17.11.29,9.12,5.94,15.5,14.21,17.11ZM366.08,128.1c-6.27-4.75-10.98-9.99-13.94-17.09.72,8.33,5.81,14.54,13.94,17.09ZM431.78,143.2c-3.34-2.92-7.06-4.49-10.97-6.13-10.37-3.44-18.41-10.47-24.89-19.29,2.81,8.45,8.91,15.61,16.96,19.35,2.97,1.39,6.65,1.37,9.67,2.53l9.23,3.53ZM402.77,433.49l.1-3.63c-.76-.02-1.23.07-1.13-.07l.62-.84c1.02-1.4,2.05-3.69,2.25-5.35-.74-.7-1.62-2.28-1.3-3.15l3.8-10.55c.17-.47,1.48-1.11,1.74-.7.21.33.57,1.47.44,1.87l-2.94,8.8c-.74.83-.48.93.24.47.83-1.22,2.31-2.11,3.34-1.18l-2.5,6.26c-.04.71.1.7.35.1l2.54-1.33c-.03,3.3-3.48,3.61-4.38,6.17l1.25,2.63c3.22-7.16,7.39-7.22,6.4-4.69l-2.94,7.46c-1.51,1.09-3.25,1.25-3.05,3.62l5.32-3.92c1.34,5.37-4.71,7.73-4.48,12.86,1.98-2.29,3.12-4.38,4.49-6.72l3.48-5.96c.33-.56.2-1.81.19-2.75-.03-2.08,2.78-5.98,3.08-5.18l.36,1c-.44,2.65-1.31,4.87-1.24,7.55,2.21-3.34,3.55-10.95,4.41-9.18.09.19.48.97.48,1.17l.03,4.25c3.02-3.44,1.74-8.56,4.32-11.74l.75,4.31c-.57,1.15,0,0,.29-.57l4.17-14.83c1.53.16,2.49,2.18,1.99,3.74l-3.96,12.5.46.32,2.64-6.61,1.51-5.48c.63-2.29.72-5.49,0-7.74-.95-2.95-.96-4.82.16-4.57l1.27.28-1.1-4.91-2.45,2.16c-.7-2.59.07-5.39.72-7.09.27-.71-.22-2.23-.22-2.87,0-3.38.17-6.82-.71-10.02-1.22,4.32-1.73,7.72-3.48,11.55l-1.54-5.71c-1.19,3.59-1.24,6.37-3.87,9.29l-.17-12.78-.93.34c-.22,1.8-.84,2.7-2.58,3.03l.14-9.32-.78.69-.77,3.95c-.01.07-.53.51-.73.68-2.73-1.99-3.4-6.07-1.15-8.74l-.76-4.93,2.16,1.25-.45-5.34.22-3.05c-.07-.39.19-1.43.39-1.58,2.49,3.33,3.06,4,4.24,7.86l-2.62-1.16,3.83,10.93,1.23-4.3c2.38,1.83.7,6.85,3.28,11.56l.65-9.94c.05-.81-1.15-2.14.83-2.66l1.47,5.21c1.11-3.92-1.98-7.31-.95-11.87,1.21,1.2,1.37,1.56,2.42,3.21-.32.54.1-.17.45-.75-.84-3.64-1.72-7.41-3.34-10.74l-2.33-4.79c-.09-.18.69,1.37.83,1.5v-2.03s3.68,3.92,3.68,3.92c2.46,2.61,3.73,6.94,4.02,10.64l.36,4.66c.56.05.9-.11.9-.37l-.33-8.39c-.06-1.62-.28-2.46.49-4,.08-1.17-.07-3.67-.44-4.8l-1.79-4.73c-.79-2.1-2.27-4.31-1-6.76,2.82,2.92,3.78,6.52,3.93,9.99.87.85,1.61,2.08,1.99,3.41l1.14,4.06c.07.23.53.86.57.67s.34-1.02.31-1.21l-.8-5.5c-.19-1.29.34-2.61.98-3.56l1.43,2.2c.07.84.28.73.5-.12l-1.18-6.7c-.18-1.01.21-2.97.37-4.42.06-.76-.08-.81-.46-.32l-.7,2.01-.09.94-.06.97c0,.12-.02.98-.12,1.01l-1.86.49-.65-11.73c-.09-.92-.07-1.52.33-3.16,1.55,1.57,1.95,2.81,2.83,5.13.8-.55,1.13-2.47.79-3.76l-1.47-5.67,1.21-1.87.26-9.39-1.42-19.07-2.23-19.4,1.97,1.7-1.26-4.74-2.17-6.69,2.48,1.57-.6-4.06-2.19-8.92c-.1-.4.57-1.79.89-1.64s1.25.76,1.35,1.11l1.67,5.77.63-3.16c2.64,1.04,2.14,3.43,2.88,5.44s1.66,4.16,1.36,6.33c-.45,3.28.34,5.9,1.16,9.08l1.45,5.62c1.16-3.42-.12-6.39-.24-9.6l-.35-9.4.98-1.88c-.29-2.31-.33-4.42-.18-6.67s-1.08-4.43.94-6.59c1.6,2.65,2.3,5.19,2.72,8.1l1.39,3.11c-1.06-.08-1.84-.31-2.07.05-1.18,1.78-1.03,4.2-.09,6.58l2.68,6.83c.16-1.54.2-2.82.02-3.94l-1-6.19,1.44,1.05-.49-3.46c-.33-2.31.25-4.84-.52-7.04-1.12-3.18-1.87-6.7-.52-7.2.37-.14,1.31.68,1.45,1.09l2.94,8.32v4.35s3.66,6.15,3.66,6.15l-1-8.47c-.24-2.05-.05-3.31-1.84-4.64l-2.2-7.94-1.47-7.58.56-5.71c.02-.23.27-.88.36-1.07.28-.6,1.99.61,2.41,4.25l.76,6.7,3.47,6.19-.59-4.32c-.31-2.26-1.03-4.24-2.12-6.28-1.5-2.81-1.47-5.11-.97-5.04l1.41.21-3.23-8.71c.21-2.33,0-4.36-1.15-7.21-1.66,3.37,1.93,8.32-1.46,12.89-.88-1.86-1.61-3.82-2.01-5.73l-1.76-8.45-1.17,1.12c-.53.52-1.94-1.12-1.21-3.71.62-2.18.69-4.19-.04-6.02l-1.74,2.99-3.26-3.66-.64,4.59c-.05.39-1.17,1.36-1.43,1.08s-.8-1.17-.83-1.55l-.48-5.66c-1.24-1.16-1.55-1.93-2.2-3.36l-2.11-4.66-1.65,8.48c-1.44-1.61-1.59-2.22-2.31-3.62l-2.13-4.08-2.52-5.03.17,3.6c-2.4,1.65-.45,3.21-1.52,5.57-.13.3-1.02-.43-1.17-.73l-2.79-5.66.28,3.86c.02.33-.47,1.22-.74,1.11s-1.01-.57-1.15-.86l-2.93-5.89c-.44-.86-.59-.67-.43.03l-.06,4c-3.72-1.57-3.6-8.26-7.37-10.29l2.53,7.29,1.64,4.73c1.01,2.91,1.64,5.45,4.93,8.34l-1.6-7.82c2.14,1.44,4.1,3.02,4.91,4.91l4.01,9.35.02-4.72c4.1,1.5.6,7.22,5.32,13.88l.8-4.56.93-5.17c4.21,1.66.76,5.45,2.66,10.41,1.3,3.4.86,6.92.95,10.53s2.25,6.86-.12,10.8l-2.58-7.5-1.14-3.57c-.5-3.61-1.66-6.62-3.92-9.56l-.76,3.95c-1.53-1.18-1.49-2-1.44-3.56.1-2.92-.84-5.86-2.33-8.33l-.17,4.23c-2.35-.34-2.72-4.28-5.86-7.47l-6.85-6.95c-5.65-3.59-9.68-11.01-12.61-17.69l.85-.89,3.64,3.12,2.72,2.93.84-.59-2.01-3.86-2.6-5.27,3.31,1.56c-.52-1.12-1.23-1.6-2.46-2.5-3.28-2.41-6.16-8.48-4.76-8.57.22-.01,1.12.11,1.27.25l7.52,6.71c.31-7.15-5.42-8.92-4.62-13.01l5.36,3.14-2.12-5.8,3.81-4.64c-4.2-1.05-3.34,4.39-5.3,4.92-.81.22-2.82-.11-2.87-.92-.08-1.25.77-2.73,1.61-4.14-6.4,1.85-13.14.27-16.59-5.73,3.29.41,5.7.42,7.87-1.28l4.13-3.25-.7-.3-5.98-2.99-7.62-3.97c-.29-.15-.91-.86-.72-1.04l1.11-1.07c-5.37-3.21-11.29-4.81-17.74-4.79-3.31.01-6.58-.55-9.82-1.27l1.74,2.18c-2.72.15-5.05-.33-7.27-1.6l-11.53-6.59.47,1.4c.09.27-.02,1.11-.3,1.1s-1.16-.14-1.46-.26l-15.94-6.28,2.18,3.36c-4.85-.82-8.84-1.43-13.09-3.08l-15.14-5.87,2.96,4.26-4.59-.55-1.65,1.27-15.62-.36,4.15,2.76c-11.05,3.08-21.47,4.17-32.94,4l.54.54c.08-.03.97.83.68.93l-1.1.38-12.14,2.25-8.04,1.13,3.4.59-.14.65c-6.76,3.08-13.03,1.84-19.86,1.54-5.05.12-10.16,3.96-13.96,7.01-5.51,4.42-11.05,6.97-17.55,9.67-2.49,1.03-4.55,4.34-5.74,6.8-3.85,7.97-8.59,14.75-15.36,20.56-4.65,6.82-7.66,14.51-8.89,22.75.4,7.03-2.68,11.73-3.07,17.1l2.07-.92c-.15,4.11-3.33,7.6-3.37,12.56l2.88-4.25c.86,1.25.77,2.05.48,3.51l-1.82,8.97-.12,1.05c-.01.13-.04.09.73-.29l.74.41c-.54,8.87-1.32,17.16-.69,26.06,1.48,20.83,2.64,41.22,2.1,62l-2.31-.96c-1.29-.54-6.19,4.05-3.95,10.33,1.29,3.61,2.86,6.88,5.39,10.3l-2.35-8.24c-.29-1.02-.21-3.18.79-3.72s3.12.88,3.3,1.85l2.66,14.11,5.52,28.64c.8,4.17-2.49,12.59,2.88,18.6-.16-1.89-.14-3.39.97-4.7l1.97,4.48,2.1,8.48c.14.58,1.03,1.64,1.31,1.87-.19-1.77-.66-2.98.95-4.86l2.49,6.41,1.38-2c2.59,3.23,1.05,7.59,3.48,10.58.1-1.91-.34-3.07,1.24-4.05l4.84,8.93c-.69-4.63-2.27-8.36-3.93-12.5l-.02-1.19c0-.22.64-.06.91-.05l1.45.05c.24,0-.17-1.11-.44-1.11h-2.59s0-6.15,0-6.15c2.18,1.96,2.46,3.53,3.03,5.69.34-2.2.42-3.58,1.6-5.47l3.62,7.88,1.14-1.61c.21-.29,1.05.69,1.2,1.01l1.17,2.97c-.08-1.65-.45-2.44.84-3.87l2.06,4.82,2.54,5.46c.6-1.3.76-1.73,1.76-2.81.89,2.54,1.15,4.23,1.55,6.71l1.22-1.15,2.15,6.29,1.28-5.17c1.83,2.53,1.19,4.61,1.28,6.74l1.77-.34c.8,2.87.61,5.7.27,9.18,2.2-2.94,3.69-6.06,4.72-9.74l-2.61,2.39c-1.4-2.27-1.37-4.4-1.03-6.74-.83.94-2.18,1.64-2.65,1.06.59-2.74.95-5.16.23-7.61l-1.98-6.79c-.34,1.81-.44,2.47-1.15,4.03-.81-.96-1.41-1.9-1.55-2.47l-1.79-7.74-1.15,2.79c-.53-.29-1.6-1.9-1.63-2.71l-.13-4.27-.86.98c-1.23,1.4-2.18-3.75-1.72-8.66l-1.66,1.1c-.5-2.91-.21-5.09.87-7.58-.03-4.89.74-9.7,3.09-14,.49-.89,1.78-1.67,2.51-1.24l-1.7,9.57,5.26-7.36c3.12-4.37,9.67-9.8,9.22-7.72-.05.23-.21.98-.37,1.26l-3.51,5.98,3.82-1.64c1.08-.46,2.62-2.62,3.83-2.77,4.1-.49,4.34-2.61,4.95-2.02l.85.82,2.85-4.01c1.23-1.73,2.65-3.06,4.48-4.3l.05,2.99,3.41-5.47c1.35-2.16,3.02-3.77,5.44-5.08l-.09,2.57c2-3.01,3.33-4.9,6.13-7.05l-3.64-1.94c-3.37-1.8-6.59-2.82-8.65-6.85l3.35.56c.65-1.36,1.96-3.31,3.23-3.75,1.74-.6,4.16-.59,5.61.47l7.08,5.2c3.51,2.58,8.2,2.68,12.46,2.47,3.72-.19,5.15,2.77,10.1,3.08-2.11,2.8-5,4.12-8.11,4.82l2.83,2.6,2.78-3.59,6.52-2.84c2.12-.92,3.89-2.08,5.56-3.79l3.64-1.61c3.05-1.35,6.41.7,9.03,1.86.94-.65,2.55-.83,3.52.11l5.68,5.54-1.04-3.94,5.25,2.82-1.7-3.25c2.09-.16,4.02,1.25,5.45,2.88l3.64,4.16-.33-2.94,6.23,4.46,4.68,3.84-1.6-3.99,5.32,2.45c.44.2,1.56.62,2.01.72.42.1.82-.68,1.38-1.45,2.34.53,4.73,1.87,6.87,3.19,1.52-.15,3.13.2,4.56.81l-.75-2.22c-4.25-4.34-9.35-7.72-13.67-12.61,4.56,1.19,8.08,3.57,11.95,5.66,5.44,2.92,9.99,6.84,14.61,10.81,2.99,2.57,6,4.68,7.35,8.66l-2.75-.74,3.47,5.68c1.23,2.02,1.9,4.78,1.91,6.92l-1.32.16c-.33.04.51,1.07-.41,4.15l-1.73,5.78c-1.69,5.63,3.16,7.1-1.19,9.16l-2.61-3.78-.27,3.81-1.7-.28,2.24,8.25c.94,3.48,2.19,6.77,4.3,10.06l-.05-5.7-1.2,1.36.35-2.46c.07-.48,1.55.28,1.88.64,1.72,2.79,2.49,6.04,2.34,9.5s1.73,7.6-.15,6.19l-1.06-.8,1.84,7.5,1.63-6.15c2.57,1.33,3.03,3.18,4.35,5.61l-.13-9.43-2.13,3.39c-.8-1.16-.97-1.84-1.11-2.86l-.66-5.07-.81-13.9c-.11-1.8.61-3.59.21-5.54-.1-.5.63-1.71,1.11-1.64,2.5.35-.2,5.53,1.93,9.25l.77-4.75,1.07-6.61c.15-.33,1.38-.06,1.58.28l.95,1.59,1.32-6.72,1.85,1.65-.04-3.53c-.02-.34.61-.28.79-.57.13-.22.61-2.06.67-1.82l2.07,7.19c1.82-3.41,2.48-6.4,2.41-9.73.21-.23.89-1.95,1.04-1.68l.76,1.4,2-1.15c1.59.63.76-1.97.84-.96l1.55-1.08c.32-.22.78,1.4.72,1.84l-1.11,7.74c1.38-1.31,1.79-2.65,2.27-4.31l1.52-5.22v-4.86c2.06,1.34,2.68,2.61,3.62,4.53v-5.33c0-.39.98-1.3,1.14-.99l.61,1.21c.15.29.57.82.97,1.24l.06-4.93c0-.63.75-.95,1.22-.53l1.15,1.04,2.03-7.76c-.03-.37.2-.51.51-.33l-1.87-2.02,4.41,11.74.96-2.43,1.29-4.72c1.92,3.62,2.69,7.16,3.31,10.93.58,3.54-.2,6.7-.7,10.33-.18,1.3.6,3.36-.28,4.66l-1.96,2.89-.23-6.87c-.08-2.36-.08-5.37-.92-7.5l-1.58-3.98-.64.71.16,9.09c.02,1.36-.77,3.17-1.67,4.36l-2.13-7.66-.69,4.77c.55.66,1.37,2.41.93,2.96l-1.54,1.95-1.5,6.96c-.44.06-1.55-.7-1.86-1.1l-2.98,3.91c1.14,2.73,1.36,5.28-1.33,7.76l-1.44-3.97-2.62,8.43c-.62,1.98-.85,4.18-.97,6.46l2.23-5.05c.66-1.5.6-2.36,2.19-3.69l.58,4.41,4.68-8.09c1.77,3.06.24,6.01-1.34,8.52.22,4.48-1.08,8.42-2.5,12.57l4.29-3.95ZM150.29,139.69c3.16,1.73,5.52,2.76,8.56,3.1-8.16-4.27-11.76-13.55-8.19-22.09-3.77,3.29-5.01,7.88-4.27,12.47-2.45,5.75-.29,12.12,5.04,15.58-1.73-2.83-2.93-6.22-1.13-9.06ZM147.06,161.74c-3.91-4.71-6.87-5.19-9.35-12.15-.78-2.2-.49-4.53-.29-6.79-2.64,3.55-2.62,7.82-1.13,11.81-7.26-.17-13.73,4.33-15.31,11.37,7.05-8.95,16.34-8.97,26.08-4.23ZM135.61,187.38c-5.25-5.04-6.95-8.62-5.94-16.18-1.7,3.31-2.44,7.89-.93,11.6,1.01,2.5,4.52,3.72,6.87,4.58ZM433.68,182.37c-.18-2.42-.32-3.85-1.6-5.76l-1,1.61-2.29-2.59c.22,1.61,1.01,2.41,1.9,3.63,2.04,2.82,2.76,6.45,3.29,9.74,1.27-2.17-.11-4.29-.29-6.62ZM128.64,196.25l-4.71-5.75c-.97,1.82-.9,3.51.08,4.54,1.14,1.2,2.63,1.53,4.64,1.21ZM447.18,206.63l.8-4.68-2.39-4.26-.44,4.53,2.03,4.41ZM447.21,334.22l2.14,7.19c1.46,3.53,1.83,7.55.4,11.12l-.11,13.87c-1.2,8.95,3.38,17.82,11.45,21.51,5.29,2.42,10.87,1.2,14.45-3.28,1.37-1.72,2.89-4.09,3.32-6.34l3.38-17.73c1.44-7.57,3.56-14.52,7.09-21.45,6.57-12.88,8.29-27.83,2.72-41.22-3.4-8.18-11.8-11.99-19.99-9.31l-8.05,2.64c-4.94-2.23-9.72,4.27-11.12,10.01-.94,3.84-1.35,7.74-1.55,11.76l-.93,18.08c-2.63-2.16-.78-4.67-2.9-6.4l.78,4.2,1.68,7.13c-1.36-.53-1.5-.78-2.74-1.77ZM270.1,383.65c3.39.26,5.86.45,8.95-.38,13.16-3.55,26.44-3.57,39.98-1.81l22.01,2.86-11.09-5.85-3.15-2.64c-2.47.05-4.07-.96-5.94-2.6l-.93,1.73-5.91-4.03c-.2.14-1.53.87-1.93.76l-5.97-1.67-.77,2.03-8.11-2.83c-1.53.67-3.46.42-5.34-.21l-4.52,1.07c-3,2.81-5.65-.61-10.87.92-1.82.53-3.72.04-5.36-.99-6.32,5.04-12.45.05-18.41,5.23-1.26.73-2.9.59-4.25.11l-5.34,1.92c-1.81,1.26-3.31,2.99-5.61,3.32l-3.43,3.25c-.31.3-1.84.37-2.18.38l-9.67,13.1c2.79-.38,5-1.33,7.32-2.82,11.95-7.67,25.98-11.95,40.55-10.84ZM438.08,394.73c.47-3.5.61-5.82.44-8.84l-.98,3.48c-.51,1.81-.42,3.78.54,5.35ZM269.38,407.87l8.12-1.9c5.81.66,13.06.66,17.04-3.27l8.34.44c1.61.09,3.06-1.84,3.9-3.13,4.48,2.43,8.05,3.09,11.08-1.2l3.08.83c3.18-.9,6.25-1.94,9.22-3.63,1.12-.78.28-4-.93-4.39-2.18-.72-3.49-1.45-5.46-2.82l-5.24.69c-2.72-2.14-5.65-2.83-9.06-2.17-4.93.94-7.79-1.06-12.29.37-2.8.89-5.17.58-8.13.43-3.51-.18-7.17,1.32-10.39,2.63-1.81.74-3.41.68-5.31.23-3.33-.79-7.38-.87-10.45.67-2,1-3.55,1.46-5.71.81-2.35-.71-4.72.13-6.08,2.23l-3-.14c-1.09-.05-3.32-.07-3.79.79l-1.63,2.98-2.33.38c-.38.06-.76,1.31-.67,1.75l1.24,6.23c3.19.68,6.22,1.29,9.22.61,1.63-.37,2.76-1.2,4.3.32,2.42.72,5.24-.02,7.62-1.1,2.34,1.09,4.48,1.42,7.3,1.37ZM278,471.23l2.55-2.24c.39-.34,1.36-.66,1.63-.27.96,1.4-2.49,3.14-1.85,6.42,1.69-1.08,1.76-3.69,2.68-3.67l1.22.03,3.69-4.34c.6-.71,1.73-.02,1.39.84l-.48,1.18c-.46,1.13-.66,2.2-.62,3.65l2.41-2.95c1.47-1.81,2.62-3.65,5.04-4.5l-1.23,6.63,6.8-6.06-1.49,7.37c.82-.82,1.85-1.91,2.58-2.25.53-.24,1.33,1.87.95,2.31l-1.28,1.5-.97,1.14c-.22.25.52,1.01,1,1.24l2.46-5.28,2.05-5.11c1.03,1.06,1.59,2.74,1.73,4.39l.38,4.46.91,5.9c1.41-3.08.98-6.07,1.51-10.1,2.03,1.81,2.32,3.62,3.5,6.04l2.65-4.85c1.1,1.91,1.16,3.16,1.87,5.05l1.65,4.37c.58-1.5.69-3.61.09-4.53l-1-1.51c-.14-.21.66-.18,1.3-.21-.61-3.6-4.41-6.22-1.5-8.18,1.94,2.68,2.73,5.17,3.72,8.11l.07-5.05,1.82,1.1c-.18-2.9-.62-5.04-1.5-8.1,1.51-.33,2.93.36,3.51,1.56s.48,2.33-.76,3.45c.74,1.17,1.47,2.02,2.8,2.87l-.88-8.25,5.96,5.42,2.33,4.03-.17-5.12,1.83-.18-3.88-8.73c2.07.36,3.31,1.32,5.31,2.41-.55-4.57,4.4,0,.79-2.21l-.8-2.63c.16-.23,2.42,2.04,2.73,2.38,1.64,1.76-5.59-8.21-2.57-4.07,2.07.33,3.64,1.47,4.41,3.49,1.13-1.99.04-3.43-.67-5.15l-2.58-6.16c2.24.73,3.08,1.6,4.56,2.8-.37-4.5-1.49-4.88.74-5.44.28-.07,1.22-.05,1.52.1l.23-.82-2.88-6.27c-.17-.38,2.47,1.75,2.82,1.61.26-.11-1.51-3.26-1.27-3.11l3.45,2.11c-.18-.76-.37-2.43-.11-3.07,1.43.47,1.92,1.2,2.86,2.21-.5-3.1-1.91-5.35-3.49-8.62.44-.19,1.88-.09,2.87.09l-1.38-1.92c3.2-.37,1.32-2.71,3.13-.76l-.23-2.46,4.05,1.76-2.17-3.83c-.89-1.57-1.45-3.09-1.21-4.95l3.78,1.92c-1.55-5.67-5.73-4.87-5.34-6.09l.72-2.28c.13-.42-.79-1.28-1.35-1.52-2.33-.97-2.14-4.54-2.79-6.69-.56-1.87-4.48-4.06-2.63-7.08.44-.72,1.53-1.9,1.25-2.61s-1.28-1.9-1.83-2.37l-6.26,5.76c-3.23,2.97-7,5.34-11.18,6.98-6.52,2.55-14.37.63-25.89,3.5-13.68,3.4-27.2,5.1-41.34,4.9-6.44-.09-12.47.71-18.54,2.34-4.38,1.18-7.93.12-11.74-2.23l-8.15-5.03c-1.91-1.18-3.6-2.55-5.2-4.36-6.93,4.34,2.95,11.15-.06,13.68-.86.72-1.85,1.26-2.17,1.85s-.16,2.58.06,2.66c1.14.27,2.19.6,2.59.88l-2.14,2.84c-.23,1.76-.73,2.86-1.62,4.27l1.22-.38c.44-.14.72.45.35.71l-.89.61c-1.35.93-3.42,2-3.18,3.97l4.5-2.79c.42-.26.82,1.16.64,1.65l-1.81,5.06,2.44-1.96c.28.52.49.84.42,1.09l-.43,1.42,1.85-.7c.62-.23,1.24.35,1.04.98l-1.6,5.06,3.76-.88-1.94,6.43,4.56-1.81c1.78,2.92-2.92,3.9-4.08,8.4l4.04-1.46-2.16,3.98c1.56-1.44,2.45-2.41,4.53-3.14.22,2.47-2.85,5.76-1.78,5.44l1-.29c1.49-.44,4.15-1.95,6.14-1.63,0,2.65-5.25,3.39-6.52,8.53,1.64-1.22,3.26-2.33,4.88-1.88l-3.71,6.76c1.78-.93,2.51-2.01,3.52-3.34l2.35-.47c.4-2.02,1.49-4.61,4.47-3.48l-7.04,9.73c-.75,1.04-.92,2.24-.27,3.45l2.93-3.25.14-1.7c3.49-1.99,4.23-6.93,8.69-5.96l-2.8,3.35c1.5-.58,1.8-.74,3.4-1.03l-2.96,5.29,2.35-1.04c.76-.34,1.6.3,1.47,1.13l-.05.32c-2.29,2.21-3.49,5.22-3.12,8.33l3.49-5.22c.23-.35,1.68-.84,1.82-.48.88,2.17-1.47,4.98-.1,8.74l3.39-8.27-1.38-.77c.54-1.57,1.43-2.41,2.63-3.43l7.2-6.08c.37-.31,1.9.29,1.71.72l-4.91,6.79,2.91-.63-1.12,4.16c2.69-1.91.47-6.56,5.62-7.54l-.48,3.08c.99-.94,1.97-1.71,3.28-2.37l-.95,4.26,4.12-3.47c.33-.28,1.62-.36,1.62.02,0,1.96-2.57,3.94-2.56,8.79,1.54-2.16,2.61-3.63,4.67-4.77l.65,7.55c1.16-4.54,1.86-8.89,5.38-11.98ZM398.62,404.94l2.6-2.85-.32-2.32-1.77,2.27c-.46.59-.61,1.9-.5,2.89ZM423.21,440.38l2.59-7.17c-2.67,1.39-3.78,3.89-2.59,7.17ZM403.23,441.61l-1.11-3.21c-1.62,3.66-3.37,7.16-4.11,11.46l5.22-8.25Z"/>
+      <path d="M296.8,58.37l-5.03,5.12c6.42-.58,11.97-.37,16.98,2.81-15.77-1.64-30.21,8.05-35.19,22.77.04-11.07,4.03-17.95,13.34-23.79l-8.16-.57,7.9-3.66c3.52-1.63,5.05-4.82,6.6-8.07,5.31-11.11,18.11-15.15,28.74-9.11l6.48,4.82,7.18-1.3c6.87-1.25,13.78,5.41,15.63,12.7-4.51-5.64-11.16-9.36-18.65-7.12,2.79,4.15,4.36,8.81,3.86,13.5-2.43-6.76-7.19-11.9-13.3-15.02s-13.08-2.48-18.85,1.2c-2.69,1.72-5.3,3.45-7.53,5.72Z"/>
+      <path d="M245,76.96c-11.92,3.51-20.15,14.17-19.84,27.54-3.82-8.93-1.41-19.34,7.14-25.97-7.53-3.72-15.3-1.12-21.13,4.59,4.37-9.02,13.07-15.51,23.12-15.48,1.35,0,2.81-.84,3.77-1.81,8.15-8.26,19.73-8.83,29.17-1.97-6.68-1.05-12.78-1.4-19.09,1.58l2.14,1.65c-6.47.4-13.57,5.35-16.76,11.49,4.15-.98,7.09-2.5,11.49-1.61Z"/>
+      <path d="M167.64,123.73l3.12-4.14c1.94-1.56,3.6-3.44,5.11-5.53-2.13-5.65-1.62-11.12.66-17.01-6.7,2.83-10.66,8.32-12.98,15.02.19-10.53,7.05-19.19,16.78-22.42,2.08-4.4,5.44-7.66,9.98-8.85-2.41,2.12-4.14,3.94-5.22,6.86,7.04-1.45,13.72-1.09,19.33,3.12-12.39-3.34-25.8,3.5-26.68,16.3-.27,3.98.19,7.89.77,12-2.79,2.36-6.34,4.4-10.86,4.65Z"/>
+      <path d="M383.12,88.78c2.16-3.76,6.06-6.28,11.03-5.69-2.63-5.33-7.88-8.4-13.21-8.85-6.02-.51-11.01,2.74-14.92,7.5,1.43-5.55,5.22-10.06,10.25-12.44,7.66-3.62,16.48-.3,20.6,6.95,2.36,4.15,2.83,8.66,2.25,13.34-4.76-3.75-10.17-3.77-16.01-.8Z"/>
+      <path d="M455.14,137.36c-5.17-10.91-14.95-8.62-21.04-14.49-3.87-3.73-5.61-8.93-5.91-14.21-.42-7.39-3.75-12.95-10.69-14.66,6.27-.7,11.43,3.51,12.81,9.67,2.13,9.57,2.59,16.47,13.54,20.7,2.68,1.03,5.05,2.26,7.22,4.03,1.84,2.73,3.61,5.26,4.06,8.96Z"/>
+      <path d="M147.06,161.74c-9.74-4.74-19.03-4.71-26.08,4.23,1.59-7.04,8.06-11.54,15.31-11.37-1.49-3.99-1.52-8.26,1.13-11.81-.2,2.26-.5,4.59.29,6.79,2.48,6.96,5.44,7.44,9.35,12.15Z"/>
+      <path d="M150.29,139.69c-1.79,2.84-.6,6.22,1.13,9.06-5.33-3.45-7.49-9.83-5.04-15.58-.74-4.59.5-9.18,4.27-12.47-3.57,8.54.02,17.83,8.19,22.09-3.03-.34-5.4-1.37-8.56-3.1Z"/>
+      <path d="M218.49,128.08c-6.21-.1-12.76-2.25-17.34-7.07-4.82-5.07-5.88-12.78-3.57-19.39.38,11.56,9.41,22.34,20.91,26.46Z"/>
+      <path d="M431.78,143.2l-9.23-3.53c-3.03-1.16-6.7-1.14-9.67-2.53-8.04-3.75-14.14-10.9-16.96-19.35,6.48,8.82,14.52,15.85,24.89,19.29,3.92,1.64,7.63,3.21,10.97,6.13Z"/>
+      <path d="M362.26,70.07c-.68-6.64-2.43-11.73-6.21-16.67-1.89-2.47-3.64-4.79-6.21-6.66,10.96,2.6,14.5,12.53,12.42,23.33Z"/>
+      <path d="M248.24,122.63c-8.27-1.61-13.91-7.99-14.21-17.11,2.89,7.24,7.03,13.11,14.21,17.11Z"/>
+      <path d="M366.08,128.1c-8.12-2.55-13.21-8.76-13.94-17.09,2.96,7.11,7.66,12.34,13.94,17.09Z"/>
+      <path d="M135.61,187.38c-2.35-.86-5.86-2.08-6.87-4.58-1.51-3.71-.76-8.3.93-11.6-1.01,7.56.69,11.14,5.94,16.18Z"/>
+      <path d="M339.97,122.23c-6.4-3.78-9.48-10.38-8.9-16.99,1.95,6.81,4.64,12.38,8.9,16.99Z"/>
+      <path class="lg-2" d="M433.68,182.37c.17,2.34,1.55,4.46.29,6.62-.53-3.29-1.25-6.92-3.29-9.74-.89-1.22-1.68-2.02-1.9-3.63l2.29,2.59,1-1.61c1.28,1.92,1.42,3.35,1.6,5.76Z"/>
+      <path class="lg-2" d="M403.23,441.61l-5.22,8.25c.74-4.3,2.49-7.8,4.11-11.46l1.11,3.21Z"/>
+      <path d="M128.64,196.25c-2,.32-3.5-.02-4.64-1.21-.98-1.03-1.05-2.71-.08-4.54l4.71,5.75Z"/>
+      <polygon class="lg-2" points="447.18 206.63 445.15 202.23 445.6 197.69 447.99 201.96 447.18 206.63"/>
+      <path class="lg-2" d="M423.21,440.38c-1.19-3.28-.08-5.78,2.59-7.17l-2.59,7.17Z"/>
+      <path class="lg-2" d="M438.08,394.73c-.96-1.57-1.05-3.54-.54-5.35l.98-3.48c.16,3.02.03,5.34-.44,8.84Z"/>
+      <path class="lg-2" d="M398.62,404.94c-.11-.99.04-2.3.5-2.89l1.77-2.27.32,2.32-2.6,2.85Z"/>
+      <path d="M301.21,268.45c-2.22,1.27-5.74,1.35-7.6-.15-2.13-1.72-1.53-5.09-.61-7.28l4.13-9.88-6.58.03c-3.82.02-6.98-1.78-8.1-5.56l-1.13,3.06-3.16-3.43c.07,3.12,3.92,6.8,2.61,7.12-1.72.42-5.07-1.76-6.34-3.57l-5.16-7.38c2.41.05,2.73.58,4.56,1.51l-2.04-5.33-.42-1.36c-.1-.32,1.37-.68,1.6-.45l2.15,2.1-.13-3.6c1.21,1.07,1.84,2.11,2.52,3.49l1.55,3.13c-.66-5.36-.52-5.58,3.66-9.74.71,5.05-1.98,3.5-.43,8.26.34-4.66.46-6.81,4.55-10.38l-.07,2.02c1.53-2.02,3.36-3.98,5.84-4.92.3.23.3,1.43.14,1.97l5.88-2.65-1.61,2.32c2.47-.83,5.26-2.41,7.9-2.39l14.99.08-1.75-1.47h8.69s9.28.53,9.28.53l-2.18-1.64c1.57-.44,3.05-.83,4.04-.64l11.01,2.04-2.34-1.64c4.72-1.02,8.7.08,12.62,2.55l8.76,5.52c.1.07,1.13.28,1.12.29,0,.02.06-.43.14-1.06,5.38,1.59,8.76,6.78,12.27,6.62,2.94-.13,4.49,1.43,5.92,3.43l5.84,4.13-3.07.82c.46.55,1.2,1.66,1.45,2.29l-6.03-2.76c-.3-.1-2.14-.69-1.97-.86l-1.39-1.02-2.3-1.32c-1.3-.04-3.2-.55-4.93-1.23l-2.63-.55c-6.93-1.48-5.2-1.01-11.53-3.02l-4.63.57c-11.7.76-23.42,2.25-34.74,5.94-4.52,1.47-8.29,4.34-12.14,7.32l13.03-.38c9.45-.28,18.59.75,28.02,2.13,11.12,1.63,21.7,6.86,30.09,14.75-4.09,1.27-7.49-1.02-10.63-2.86-7.34-4.29-14.57-7.9-22.98-9.8-8.75-1.98-18.05-1.78-26.15,2.3l-8.15,5.55-3.53,1.91-7.91,4.52Z"/>
+      <path d="M176.98,261.77c-4.09,1.19-7.86,1.53-10.91,4.06l-2.47,1.6-1.63,2.6-.73,1.99.06,1.37c-1.24,2.3-2.53,4.23-5.7,4.75l1.09-3.81-3.09.9c.29-5.62,3-14.62,6.46-17.76l4.35-3.94,2.34-2.6-3.84,1.08c1.56-3.71,4.59-5.65,7.98-6.31l7.59-1.49-2.56-1.21c3.22-1.01,6.25-1.4,9.76-1.68l5.92-.48.43-1.08c4.79-.99,9.29-.62,14.33-.38,1.49.07,4.11-1.18,5.76-.76l9.31,2.35-.78-2.68c4.48.6,6.49,3.83,9.35,6.49l.8-1.71c5.07,3.36,5.35,8.34,8.13,12.01l.8,3.41.85,3.54.98,9.79c1.62,8.42.18,17.79-5.97,24.32.6-5.29,2.13-10.14.99-14.68-.99-3.95-3.68-3.94-6.49-4.26-3.84-.44-7.2-3.34-10.59-4.91-11.5-5.36-25.76-.62-35.95,6.69-8.3,5.95-7.74,14.1-13.48,14.29,1.97-16.29,18.03-20.8,32.26-25.03,7.68-2.29,15.13-4.36,23.17-4.56-15.66-6.56-32.43-6.59-48.55-1.9Z"/>
+      <path d="M329.75,274.78c-1.8-2.94-2.66-5.96-2.18-9.61-5.15,1.76-9.77,4.02-13.27,7.8-2.55,2.75-5.15.93-5.31,1.81l-.13.71c-.05.26.97.17,1.4.11l8.05-1.23c.33-.05,1.65.92,1.42,1.1s-.97.73-1.37.8l-12.55,2.18c-.89.15-2.48-.49-2.81-1.12s-.09-2.44.48-2.97c10.93-10.16,19.16-16.03,35.14-15.24,6.18.3,11.81,2.22,17.4,4.59,7.53,3.2,14.78,6.34,22.61,8.7,2.84.86,5.77,1.13,8.43,2.62-5.1,2.34-9.93,1.17-14.87.51-3.51-1.26-7-.77-10.51.53-2.39-1.24-4.85-.95-7.34-.3-2.27-.47-4.47-.52-6.75-.31l-15.75,1.49c-2.42.23-4.48.15-7.21-.19,1.37-1.58,2.51-1.62,5.13-1.98Z"/>
+      <path d="M220.2,289.88l-14.56,3.35c-7.41,1.7-14.72,2.69-22.3,3.76-6.47.91-11.99,9.4-18.83,6.11l7.24-4.33-2.46-.8c3.28-1.95,6.1-3.92,8.82-6.85,7.48-8.07,17.09-14.13,28.17-15.84,8.6-1.32,16.78,1.5,24.08,5.66,1.75.99,3.75,2.02,4.66,3.81.76,1.5-1.37,3.58-2.77,3.73l-8.72.93,4.2-3.24c-1.44-1.7-3.96-3-6.05-3.72-.12,2.74-.49,5.04-1.5,7.44ZM191.94,293.1l6.97.24c-1.86-2.56-2.96-4.53-3.87-7.58-2.36,1.63-4.29,3.3-5.92,5.42.66.72,2.08,1.89,2.82,1.91Z"/>
+      <path d="M282.65,342.83c-4.67,1.04-7.98,6.44-9.97,4.38,2.09-6.54,8.27-11.19,14.89-12.12,4.83-.68,8.5,1.05,12.47,3.19,2.68,1.44,6.21-1.29,7.14-3.71,1.26-3.29,1.02-6.27-.02-9.4-.56-1.67,1.75-2.72,2.69-1.23,2.57,4.04,2.51,9.72-.14,14.04-3.52,5.35-9.44,8.3-15.83,8.2-.64-.24-1.84-.8-2.15-1.23-.37-.5.57-1.52,1.32-2.5-3.34-.22-6.93-.4-10.4.38Z"/>
+      <path d="M354.04,287.53c4-.14,7.61-.34,11.44,1.16-15.42,4.75-32.06,4.18-47.37-2.27,3.71-.9,7.46-.03,11.22.42,8.21.97,16.14,1,24.71.69Z"/>
+      <path d="M183.88,310.7c3.91-1.97,7.31-3.04,11.16-4.14,8.46-2.42,16.39-5.5,24.24-9.49,2.05-1.04,4.38-2.24,6.7-1.32-8.94,7.57-19.35,12.28-30.37,14.41-3.94.76-7.44,1.32-11.73.54Z"/>
+      <path d="M229.48,341.12l-1.31-.02c-.3,0-.59.12-.79.34-1.04,1.15-1.98,2.29-3.03,3.39-.74.78-2.03.04-1.74-1,1.21-4.38,3.04-8.15,4.82-12.19,1.05-2.37,2.16-4.72,3.92-6.65.77-.84,2.13,0,1.73,1.06l-1.59,4.24c-1.18,3.14-1.54,6.1-.98,9.61.1.63-.39,1.21-1.03,1.2Z"/>
+      <path d="M414.04,425.58l2.71-5.89c.13-.28.18-1.27.2-1.55.02-.38-.97-.86-1.23-.58l-3.15,3.46c-.32-1.98.13-2.91.93-4.36,2.94-5.34,2.97-9.12,4.33-10.77.26-.31,1.1,1.05,1.07,1.49l-.42,7.06,1.44-.94c-.82,13.57-7.68,16.01-5.87,12.08Z"/>
+      <path d="M428.88,416.79l-.97-6.27c2.71-6.03.51-12.23,4.01-13.93.77,6.73.28,14.4-3.05,20.2Z"/>
+      <path d="M447.33,253.74c-3.44.29-3.76-7.11-2.9-11.38l.7-3.48c3.11,2.19,1.79,4.79,1.89,7.38l.31,7.47Z"/>
+      <path d="M157.63,287.73c-4.48-.67-2.6-3.5-3.56-5.92.32-1.73,2.56-3.46,4.82-3.46l-.68,3.39-.59,5.99Z"/>
+      <path d="M452.29,241.78l-2.29-8.25c-.17-.61.29-1.66.7-1.97,1.74-1.28,4.63,5.19,1.59,10.22Z"/>
+      <path d="M424.32,416.69c.01,3.02-1.15,6.23-3.1,6.11-.22-.01-.47-.95-.39-1.27l2.29-8.93c1.58,1.21,1.19,2.43,1.2,4.09Z"/>
+      <path d="M440.52,237.37l-1.84-7.01c-.23-.87-.1-2.43.41-3.2,2.99.91,3.83,7.7,1.43,10.21Z"/>
+      <path d="M452.06,225.5l.47,4.52c-2.93-1.19-3.26-4.15-2.49-6.77.62.3,1.94,1.54,2.02,2.25Z"/>
+      <path d="M428.14,369.63c.02.37-.82,1.42-1.15,1.59-.41.22-1.64-.5-1.63-.96l.17-4.55c1.66.77,2.52,2.21,2.61,3.93Z"/>
+      <path d="M464.38,353.24c.92-2.78.63-5.07-1.04-7.24-1.11-1.45-1.09-2.87-1.06-4.74.13-8.56-6.27-12.25-3.4-17.79l2.18-4.2,7.56,5.5c3.82,2.78,5.8,8.45,5.09,13.15l-1.72,11.38c-.31,2.08-1.82,4.18-3.41,5.34l-4.2-1.38Z"/>
+      <path d="M482.91,329.05c-2.3-6.99-1.51-23.12-7.42-23.73-.97-.1-2.95.76-3.65,1.65l-4.22,5.35c-.38.48-1.95.86-2.17.42s-.37-1.34-.43-2.12c3.33-5.64,7.64-10.28,13.45-13.18,2.35-.89,4.67-1.16,7.14-.02,6.57,4.78,4.96,20.81,1.6,29.13l-1.49-8.8-2.81,11.3Z"/>
+      <path d="M479.12,355.56c1.18,4.33-4.18,13.23-6.55,11.71-1.93-1.23-3.13-4.31-2.4-6.38,4.18.51,6.33-2.01,8.95-5.33Z"/>
+    </g>
+    <path d="M446.2,308.96s-8.06,22.75-10.37,29.66-8.35,14.97-14.69,17.57c-6.34,2.59-17.85,14.4-21.88,21.88s-22.75,18.72-28.22,27.36c-5.47,8.64-14.69,5.18-14.69,5.18l12.67,39.16,38.59,13.25,29.08-17.28,12.38-68.82-1.73-18.72,1.15-13.82s2.88-21.88,2.3-27.07c-.58-5.18-4.61-8.35-4.61-8.35Z"/>
+    <path d="M158.26,378.79s4.53,22.64,15.28,24.91,26.41,11.89,30.47,17.13,6.32,7.78,6.32,7.78l.91,4.36,3.27.35.12,7.25-5.73,10.29-28.18-14.62-17.78-19.18-6.08-16.49,1.4-21.77Z"/>
+    <path d="M214.12,403.98s6.38,7.76,6.55,11.9.17,19.14,2.93,23.79c2.76,4.66,10.69,20.86,18.97,24.83,8.28,3.97,19.83-1.21,24.14.17s21.21,1.72,26.21.34,9.66,3.79,20.52.69c10.86-3.1,22.9-11.65,27.65-18.84s11.83-32.88,10.62-37.71c-1.21-4.83-.69-12.24-.69-12.24l5.35,13.7,12.76,16.13-17.76,38.45-21.55,28.1-66.03,8.97-38.97-14.66-19.66-22.59,1.03-33.97,3.97-6.72.69-15.69,3.28-4.66Z"/>
+    <path d="M304.79,426.18c-3.68-3.11-6.44-3.11-14.66.67s-12.66-1.33-17.99.67c-5.33,2-6.17,1.55-8.44,4.44s-1.11,13.33,4.44,19.33,9.55,1.11,12.22-.22,5.33.44,10.89.44,11.11,0,13.11-5.78c2-5.78,4.12-16.44.44-19.55Z"/>
+    <path d="M203.78,424.16s-3.41-8.23-6.83-14.06-6.02-12.85-4.42-17.47c1.61-4.62,2.81-13.86,6.83-15.86,4.02-2.01,3.41.2,7.43-1.81,4.02-2.01,2.81-4.22,5.82-4.22s8.43-.4,12.65-2.81c4.22-2.41,12.85-11.04,14.06-11.65s6.83-4.22,6.83-4.22l19.08,10.04,13.66-.8,14.86-9.64,5.22-2.21s7.03-1.2,10.44.6c3.41,1.81,15.86,8.23,18.68,8.84,2.81.6,13.45,1.61,17.27,3.01s17.87,9.04,19.28,11.85c1.41,2.81,4.62,6.83,4.82,11.25.2,4.42-2.41,18.68-3.21,20.28-.8,1.61-6.63,2.21-6.63,2.21l-8.03-13.25-13.86-22.69-16.27-6.23-17.47-2.41-15.06-1-12.85,2.81-10.84,1-13.25-.8-13.45.6-9.44,6.02-11.45,11.45-7.03,20.48s-.2,15.26,0,15.86,1.41,8.84,1.41,8.84l-8.23-4.02Z"/>
+    <path d="M219.94,398.7s1.22-.61,5.88-4.46,7.91-10.35,12.99-13.39c5.07-3.04,15.42-4.46,18.47-5.68,3.04-1.22,12.1-2.21,13.86-5.16,0,0,3.79,2.52,7.04,2.12,3.25-.41,9.33-1.01,11.77-1.42s8.93-1.01,11.57.61,10.15,1.22,12.78,1.83,5.88,3.04,7.71,3.45,19.03,7.74,19.03,7.74l7.76-3.68-5.68-12.17-43.63-6.7-25.16,5.07-24.76-.2-28.06,5.68-4.2,22.52,2.64,3.86Z"/>
+    <path d="M402.04,151.39s-12.23.23-25.14-6c-12.92-6.23-26.99-3.23-43.37-9s-34.6-11.3-34.6-11.3c0,0-4.38,5.77-25.14,7.38s-30.45,11.07-47.06,10.15c-16.61-.92-15.46-.69-28.6,7.84s-19.84,20.76-32.53,30.68-13.61,33.22-13.61,36.68,0,17.76-3.23,37.83c-3.23,20.07-6.23-14.76-6.23-14.76l-.69-67.36,60.9-68.28,88.81-11.07s99.42,11.53,100.11,11.76,39.68,41.98,39.68,41.98l-18.68,6.69-10.61-3.23Z"/>
+    <path d="M394.13,157.92s.23,3.41,2.26,5.43,6.42,2.87,6.5,6.42c.08,3.55-.76,9.71,1.01,11.99,1.77,2.28-.08,8.27,1.6,11.99,1.69,3.72,13.93,18.24,15.87,21.02s5.66,9.37,6.92,13.34c0,0,8.21,13.05,9.55,21.55,1.34,8.5,1.79,21.69,3.8,37.34,2.01,15.65,3.8,20.79,3.8,20.79l8.27-22.36,18.78-12.52.22-57.24-25.27-59.7-24.15-8.94-29.19,10.89Z"/>
+    <path d="M458.88,323.46s1.54-16.32,12.46-20.06c10.92-3.74,4.79.6,4.79.6,0,0-9.42,9.12-10.02,13.61-.6,4.49,5.09,11.52,5.09,11.52l-5.09,5.09-7.22-10.75Z"/>
+    <path d="M447.19,329.91s7.35,12.92,5.83,22.04c-1.52,9.12-4.56,19-1.77,24.32,2.79,5.32,12.67,14.69,16.21,15.45s-9.37,2.53-9.37,2.53l-20.77-10.89.51-29.89,9.37-23.56Z"/>
+    <path d="M238.93,255.08s-3.2-12.69-12.78-16.65c-9.59-3.96-14.61-.61-19.94-.15s-21.31-.3-28.15,2.89-11.3,9.77-11.3,9.77l-8.79,17.93,21.46-14.15,33.48-6.7,17.5,10.04,8.52-2.98Z"/>
+    <path d="M297.14,251.14s-11.46,2.37-13.92-.22c0,0-.33,1.66-2.44,1.45s-10.41-3.94-11.5-10.95,11.97-12.92,14.43-13.66,25.75-4.19,30.92-4.31,26.12-4.8,38.56-1.11c12.44,3.7,28.41,14.26,28.41,14.26l5.35,6.56-26.24-12.44-20.2-5.17-28.21,7.39-14.04,12.32-1.11,5.89Z"/>
+  </g>
+  <g>
+    <g>
+      <path class="lg-1" d="M675.64,252.06c.89,2.06-.29,4.13-2.65,5.31-17.11,10.62-40.11,17.11-61.94,17.11-60.76,0-101.46-42.47-101.46-106.18s40.7-106.18,101.46-106.18c21.83,0,44.83,6.49,61.94,17.11,2.36,1.18,3.54,3.24,2.65,5.31l-19.47,41c-1.18,2.65-3.24,3.54-5.6,2.36-10.91-6.19-21.53-8.26-34.21-8.26-26.55,0-44.24,19.47-44.24,48.67s17.7,48.67,44.24,48.67c12.68,0,23.3-2.06,34.21-8.26,2.36-1.18,4.42-.29,5.6,2.36l19.47,41Z"/>
+      <path class="lg-1" d="M860.86,265.33c1.47,2.65-.59,4.72-3.25,4.72h-63.12c-2.95,0-5.6-2.06-6.78-4.72l-30.67-64.3h-3.54v64.89c0,2.06-2.06,4.13-4.72,4.13h-51.91c-2.36,0-4.42-2.06-4.42-4.13V70.96c0-2.36,2.06-4.42,4.42-4.42h77.87c45.42,0,75.51,26.55,75.51,66.66,0,23.3-14.16,46.9-36.28,56.34l46.9,75.8ZM770.9,150.89c10.03,0,16.81-6.19,16.81-15.63s-6.78-15.63-16.81-15.63h-17.4v31.27h17.4Z"/>
+      <path class="lg-1" d="M928.4,66.53c2.66,0,4.42,2.06,4.42,4.42v194.96c0,2.06-1.77,4.13-4.42,4.13h-52.21c-2.06,0-4.13-2.06-4.13-4.13V70.96c0-2.36,2.07-4.42,4.13-4.42h52.21Z"/>
+      <path class="lg-1" d="M970.29,208.11c.88-2.95,2.95-3.83,5.31-2.36,13.57,7.67,29.79,13.27,41,14.16,9.44,0,15.63-4.42,15.63-11.21,0-17.4-82.88-16.52-82.88-80.82,0-39.52,29.79-65.77,74.62-65.77,20.94,0,47.49,8.55,66.07,21.24,2.36,1.48,3.25,3.83,2.36,5.31l-18.58,41.59c-.89,2.95-2.95,3.83-5.31,2.36-14.45-8.26-31.26-14.45-41.59-15.34-9.14,0-15.04,4.13-15.04,10.62,0,17.4,83.47,16.22,83.47,81.11,0,39.23-30.38,65.48-75.8,65.48-24.78,0-50.73-7.67-65.48-19.47-2.36-1.77-3.24-3.83-2.36-5.31l18.58-41.59Z"/>
+      <path class="lg-1" d="M1264.05,66.53c2.66,0,4.42,2.06,4.13,4.13l-4.42,44.83c-.29,2.36-2.65,4.13-4.72,4.13h-43.95v146.3c0,2.06-1.77,4.13-4.13,4.13h-52.21c-2.36,0-4.42-2.06-4.42-4.13V119.63h-48.96c-2.07,0-4.13-1.77-4.13-4.13v-44.54c0-2.36,2.06-4.42,4.13-4.42h158.68Z"/>
+      <path class="lg-1" d="M1335.13,66.53c2.65,0,4.42,2.06,4.42,4.42v194.96c0,2.06-1.77,4.13-4.42,4.13h-52.21c-2.06,0-4.13-2.06-4.13-4.13V70.96c0-2.36,2.06-4.42,4.13-4.42h52.21Z"/>
+      <path class="lg-1" d="M1476.71,216.96c2.07,0,3.83,1.77,3.83,4.13l-4.13,44.83c-.29,2.06-2.36,4.13-4.72,4.13h-106.48c-2.36,0-4.42-2.06-4.42-4.13V70.96c0-2.36,2.07-4.42,4.42-4.42h52.21c2.36,0,4.42,2.06,4.42,4.42v146h54.86Z"/>
+      <path class="lg-1" d="M1608.84,216.96c2.07,0,3.83,1.77,3.83,4.13l-4.13,44.83c-.29,2.06-2.36,4.13-4.72,4.13h-106.48c-2.36,0-4.42-2.06-4.42-4.13V70.96c0-2.36,2.06-4.42,4.42-4.42h52.21c2.36,0,4.42,2.06,4.42,4.42v146h54.86Z"/>
+      <path class="lg-1" d="M1726.82,274.18c-62.83,0-104.71-42.47-104.71-105.89s41.88-106.48,104.71-106.48,104.71,42.47,104.71,106.48-41.88,105.89-104.71,105.89ZM1726.82,121.39c-24.19,0-40.41,18.88-40.41,46.9s16.22,46.9,40.41,46.9,40.41-18.88,40.41-46.9-16.22-46.9-40.41-46.9Z"/>
+      <path class="lg-1" d="M706.61,501.22c.88,1.77-.29,3.83-2.65,3.83h-58.4c-2.65,0-5.01-1.47-6.19-3.83l-8.85-30.97h-55.45l-8.85,30.97c-1.18,2.36-3.54,3.83-6.19,3.83h-58.4c-2.36,0-3.54-2.06-2.65-3.83l66.66-195.85c.88-1.77,4.13-3.83,7.08-3.83h60.17c2.95,0,6.19,2.06,7.08,3.83l66.66,195.85ZM602.79,372.03l-15.93,56.04h31.85l-15.93-56.04Z"/>
+      <path class="lg-1" d="M880.92,500.33c1.47,2.65-.59,4.72-3.24,4.72h-63.12c-2.95,0-5.6-2.06-6.78-4.72l-30.67-64.3h-3.54v64.89c0,2.06-2.06,4.13-4.72,4.13h-51.91c-2.36,0-4.42-2.06-4.42-4.13v-194.96c0-2.36,2.06-4.42,4.42-4.42h77.87c45.42,0,75.51,26.55,75.51,66.66,0,23.3-14.16,46.9-36.28,56.34l46.9,75.8ZM790.96,385.89c10.03,0,16.81-6.19,16.81-15.63s-6.78-15.63-16.81-15.63h-17.4v31.27h17.4Z"/>
+      <path class="lg-1" d="M1044.32,301.53c2.65,0,4.42,2.06,4.13,4.13l-4.42,44.83c-.29,2.36-2.65,4.13-4.72,4.13h-43.95v146.3c0,2.06-1.77,4.13-4.13,4.13h-52.21c-2.36,0-4.42-2.06-4.42-4.13v-146.3h-48.96c-2.06,0-4.13-1.77-4.13-4.13v-44.54c0-2.36,2.06-4.42,4.13-4.42h158.68Z"/>
+      <path class="lg-1" d="M1075.29,443.11c.88-2.95,2.95-3.83,5.31-2.36,13.57,7.67,29.79,13.27,41,14.16,9.44,0,15.63-4.42,15.63-11.21,0-17.4-82.88-16.52-82.88-80.82,0-39.52,29.79-65.77,74.62-65.77,20.94,0,47.49,8.55,66.07,21.24,2.36,1.48,3.24,3.83,2.36,5.31l-18.58,41.59c-.88,2.95-2.95,3.83-5.31,2.36-14.45-8.26-31.26-14.45-41.59-15.34-9.14,0-15.04,4.13-15.04,10.62,0,17.4,83.47,16.22,83.47,81.11,0,39.23-30.38,65.48-75.8,65.48-24.78,0-50.73-7.67-65.48-19.47-2.36-1.77-3.24-3.83-2.36-5.31l18.58-41.59Z"/>
+    </g>
+    <path data-ast="1" class="lg-1" d="M1378.67,371.85c4.78,0,8.88,4.1,8.88,8.88v24.6c0,5.47-3.42,9.57-9.57,9.57h-35.54l27.34,38.96c2.73,4.1,1.37,10.25-2.73,12.99l-19.82,13.67c-4.78,3.42-10.25,2.73-13.67-2.05l-24.6-36.22-25.29,36.22c-3.42,4.78-8.88,5.47-13.67,2.05l-19.82-13.67c-4.1-2.73-5.47-8.89-2.73-12.99l27.34-38.96h-35.54c-5.47,0-9.57-4.1-9.57-9.57v-24.6c0-4.78,4.1-8.88,8.88-8.88h48.52v-39.64c0-4.78,4.1-8.88,8.88-8.88h24.6c6.15,0,9.57,4.1,9.57,9.57v38.95h48.52Z"/>
+  </g>
+</svg></a>
+    <button class="menu" type="button" id="menu-btn" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav aria-label="Main" id="main-nav">
+      <a class="magnet" href="index.html#work">Work</a>
+      <a class="magnet" href="index.html#services">Services</a>
+      <a class="magnet" href="about.html" aria-current="page">About</a>
+      <a class="magnet" href="index.html#contact">Contact</a>
+    </nav>
+    <span class="status"><i></i>Open to freelance</span>
+    <a class="btn magnet" href="index.html#contact">Start a project</a>
+  </div></div>
+</header>
+<main class="run" id="run">
+  <div class="stage" id="stage">
+    <div class="cardwrap" id="cardwrap">
+      <div class="gyro" id="gyro">
+        <button class="pcard" id="pcard" type="button" aria-label="Andre's player card">
+          <div class="face front"><img src="img/card-front.jpg" alt="Andre Cristillo player card front: Andre in a cap and orange shirt, with the words Andre Cristillo, Graphic Designer"></div>
+          <div class="face back"><img src="img/card-back.jpg" alt="Card back: illustrated portrait of Andre with skill bars. Photoshop 100, Illustrator 90, Blender 80, KeyShot 70."></div>
+          <div class="glare"></div>
+        </button>
+        <span class="pulse" aria-hidden="true"><svg viewBox="-55 -55 110 110"><path class="ast" fill="currentColor"/></svg></span>
+      </div>
+    </div>
+
+    <div class="story" id="story">
+      <p class="eyebrow s-item">About</p>
+      <h1 class="s-item">Hello, I'm Andre.</h1>
+      <p class="s-item lead">I'm a graphic designer based in Toronto who loves building brands and digital experiences that feel considered, playful, and human.</p>
+      <p class="s-item">My work spans branding, UI/UX, and product visualization, and I care about the details that make a design feel complete: type set with intention, layouts with rhythm, and visuals that carry a brand's personality.</p>
+      <div class="facts s-item">
+        <div><b>Based in</b>Toronto, working with clients anywhere</div>
+        <div><b>Studied</b>Advertising and Graphic Design, Humber College</div>
+        <div><b>Favourite work</b>Posters, packaging and product visuals</div>
+        <div><b>Open to</b>Freelance projects and full-time roles</div>
+      </div>
+      <p class="s-item">Outside of design, you'll usually find me on the ice, gaming with friends, or teaching myself something new.</p>
+      <div class="ctas s-item"><a class="btn magnet" href="index.html#contact">Start a project</a><a class="btn ghost magnet" href="index.html#work">See my work</a></div>
+    </div>
+  </div>
+</main>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<footer id="floor">
+  <canvas id="toss" aria-hidden="true"></canvas>
+  <div class="floorline"></div>
+  <div class="fbar in"><span>© 2026 Andre Cristillo · Cristillo Arts · Toronto</span>
+    <div class="soc"><a class="magnet" href="https://www.linkedin.com/in/andre-cristillo-390b36139/" target="_blank" rel="noopener">LinkedIn</a><a class="magnet" href="https://www.instagram.com/cristilloarts/" target="_blank" rel="noopener">Instagram</a><a class="magnet" href="https://www.youtube.com/@cristilloarts3568/featured" target="_blank" rel="noopener">YouTube</a></div></div>
+</footer>
+<script>
+{
+/* ===== shared: the mark, cursor, magnetic links, menu, floor footer ===== */
+const PTS=[[-2.26,-49.78],[-3.57,-47.45],[-3.85,-44.64],[-4.1,-41.82],[-4.33,-39.0],[-4.46,-36.18],[-4.65,-33.36],[-4.76,-30.53],[-4.87,-27.7],[-4.99,-24.88],[-5.14,-22.05],[-5.18,-19.23],[-5.32,-16.4],[-7.54,-16.05],[-10.01,-17.44],[-12.45,-18.86],[-14.87,-20.32],[-17.28,-21.81],[-19.66,-23.33],[-22.01,-24.9],[-24.32,-26.54],[-26.58,-28.23],[-28.85,-29.92],[-31.03,-31.73],[-33.24,-33.49],[-35.8,-33.14],[-37.35,-30.78],[-38.75,-28.32],[-40.2,-25.9],[-41.71,-23.5],[-43.18,-21.09],[-44.7,-18.7],[-46.19,-16.3],[-47.61,-13.85],[-48.92,-11.35],[-49.9,-8.72],[-48.06,-6.79],[-45.37,-5.92],[-42.65,-5.13],[-39.94,-4.34],[-37.23,-3.54],[-34.5,-2.79],[-31.77,-2.05],[-29.04,-1.3],[-26.31,-0.56],[-23.59,0.19],[-20.86,0.96],[-18.14,1.72],[-16.56,3.37],[-18.58,5.34],[-20.72,7.19],[-22.88,9.02],[-25.05,10.83],[-27.25,12.61],[-29.46,14.38],[-31.68,16.12],[-33.92,17.85],[-36.17,19.57],[-38.43,21.26],[-40.71,22.94],[-43.01,24.58],[-44.57,26.81],[-42.89,29.0],[-40.69,30.77],[-38.49,32.55],[-36.32,34.36],[-34.15,36.18],[-31.99,38.0],[-29.83,39.83],[-27.67,41.66],[-25.51,43.48],[-23.33,45.28],[-20.74,45.72],[-19.14,43.43],[-17.84,40.92],[-16.53,38.41],[-15.17,35.93],[-13.76,33.48],[-12.35,31.03],[-10.9,28.6],[-9.37,26.22],[-7.85,23.84],[-6.3,21.47],[-4.65,19.17],[-3.0,16.88],[-0.98,16.38],[-0.31,19.13],[0.3,21.89],[0.85,24.67],[1.39,27.44],[1.89,30.22],[2.35,33.02],[2.82,35.8],[3.29,38.59],[3.78,41.38],[4.31,44.16],[4.9,46.92],[6.13,49.41],[8.79,49.11],[11.31,47.83],[13.85,46.58],[16.39,45.33],[18.95,44.13],[21.52,42.95],[24.12,41.85],[26.74,40.79],[29.38,39.76],[32.0,38.68],[34.6,37.59],[35.97,35.42],[34.36,33.11],[32.55,30.94],[30.79,28.72],[29.09,26.47],[27.41,24.19],[25.77,21.89],[24.14,19.58],[22.54,17.25],[20.96,14.9],[19.39,12.54],[17.85,10.17],[16.33,7.79],[17.56,6.32],[20.36,6.71],[23.14,7.2],[25.92,7.72],[28.7,8.27],[31.47,8.85],[34.23,9.46],[36.99,10.07],[39.76,10.66],[42.53,11.2],[45.32,11.67],[48.14,11.69],[49.9,9.73],[49.74,6.91],[49.5,4.1],[49.22,1.28],[49.01,-1.54],[48.78,-4.36],[48.59,-7.18],[48.4,-10.0],[48.29,-12.83],[48.18,-15.65],[48.15,-18.48],[46.67,-20.58],[43.92,-20.03],[41.22,-19.17],[38.51,-18.36],[35.81,-17.53],[33.09,-16.74],[30.37,-15.98],[27.64,-15.23],[24.91,-14.47],[22.17,-13.78],[19.42,-13.12],[16.67,-12.46],[13.92,-11.8],[12.31,-12.91],[13.59,-15.44],[14.87,-17.96],[16.15,-20.48],[17.41,-23.01],[18.68,-25.54],[19.92,-28.08],[21.15,-30.63],[22.32,-33.21],[23.47,-35.79],[24.51,-38.42],[25.43,-41.09],[25.19,-43.79],[22.68,-44.96],[19.92,-45.59],[17.16,-46.19],[14.39,-46.78],[11.63,-47.37],[8.86,-47.95],[6.08,-48.51],[3.31,-49.05],[0.53,-49.59]];
+const D="M"+PTS.map(p=>p[0]+","+p[1]).join(" L")+" Z";
+document.querySelectorAll("path.ast").forEach(p=>p.setAttribute("d",D));
+const AST=new Path2D(D);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine=matchMedia("(hover: hover) and (pointer: fine)").matches;
+const ptr={x:0,y:0,tx:0,ty:0,cx:innerWidth/2,cy:innerHeight/2,speed:0};
+addEventListener("pointermove",e=>{ptr.tx=e.clientX/innerWidth*2-1;ptr.ty=e.clientY/innerHeight*2-1;ptr.speed=Math.min(60,Math.hypot(e.clientX-ptr.cx,e.clientY-ptr.cy));ptr.cx=e.clientX;ptr.cy=e.clientY;},{passive:true});
+
+/* phone menu */
+{const hdr=document.getElementById("hdr"),mb=document.getElementById("menu-btn");
+ if(mb){mb.addEventListener("click",()=>{const o=hdr.classList.toggle("open");mb.setAttribute("aria-expanded",o);mb.textContent=o?"Close":"Menu";});
+  hdr.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",()=>{hdr.classList.remove("open");mb.setAttribute("aria-expanded",false);mb.textContent="Menu";}));}}
+
+/* asterisk cursor + magnetic links */
+const cur=document.getElementById("cur");
+const cursorState={hidden:false};
+if(fine&&!reduce&&cur){
+  document.documentElement.classList.add("custom-cursor");
+  let cx=innerWidth/2,cy=innerHeight/2,rot=0;
+  (function loop(){requestAnimationFrame(loop);cx+=(ptr.cx-cx)*.3;cy+=(ptr.cy-cy)*.3;rot+=.8+ptr.speed*.5;ptr.speed*=.9;cur.style.transform=`translate(${cx}px,${cy}px) rotate(${rot}deg)`;})();
+  addEventListener("pointermove",e=>{
+    const el=e.target&&e.target.closest?e.target:null;
+    // over a project image with the lens on, the lens is the cursor
+    const lens=!!(el&&el.closest("[data-lens-on]"));
+    cur.style.opacity=lens||cursorState.hidden?0:1;
+    if(!(el&&el.closest("[data-own-cursor]")))cur.classList.toggle("big",!!(el&&el.closest("a,button,[data-clickable]")));
+  },{passive:true});
+  document.addEventListener("pointerleave",()=>{cur.style.opacity=0;});
+  document.querySelectorAll(".magnet").forEach(el=>{
+    el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);el.style.transform=`translate(${dx*.28}px,${dy*.38}px)`;});
+    el.addEventListener("pointerleave",()=>{el.style.transition="transform .45s cubic-bezier(.2,.9,.3,1.4),background .3s,border-color .3s,color .3s";el.style.transform="";setTimeout(()=>{el.style.transition="";},460);});});
+}
+
+/* footer: the studio floor, marks to drop and throw */
+{const floor=document.getElementById("floor"),tc=document.getElementById("toss");
+if(floor&&tc){const ctx=tc.getContext("2d");
+const bodies=[];let FW=0,FH=0,FY=0,grab=null,dpr=1;
+function fsize(){dpr=Math.min(devicePixelRatio||1,2);FW=floor.clientWidth;FH=floor.clientHeight;tc.width=FW*dpr;tc.height=FH*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  FY=FH-(FW<600?84:62);bodies.forEach(b=>{b.x=Math.min(b.x,FW-b.r);});}
+new ResizeObserver(fsize).observe(floor);fsize();
+const inks=["#151515","#151515","#8d8b85","#151515","#ff5b1f"];
+function drop(x,y,c){if(bodies.length>60)bodies.shift();bodies.push({x,y,vx:(Math.random()-.5)*3,vy:0,a:Math.random()*6,va:(Math.random()-.5)*.15,r:20+Math.random()*16,c:c||inks[bodies.length%inks.length]});}
+[.12,.26,.43,.61,.78,.9].forEach((f,i)=>drop(FW*f,FY-30-i*6,i===3?"#ff5b1f":inks[i%4]));
+const fp=e=>{const r=floor.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};};
+floor.addEventListener("pointerdown",e=>{if(e.target.closest("a,button"))return;const p=fp(e);grab=bodies.find(b=>Math.hypot(b.x-p.x,b.y-p.y)<b.r);
+  if(grab){grab.px=p.x;grab.py=p.y;floor.setPointerCapture(e.pointerId);floor.style.touchAction="none";}else if(p.y<FY)drop(p.x,p.y);});
+floor.addEventListener("pointermove",e=>{if(!grab)return;const p=fp(e);grab.vx=p.x-grab.px;grab.vy=p.y-grab.py;grab.x=p.x;grab.y=Math.min(p.y,FY-grab.r);grab.px=p.x;grab.py=p.y;});
+const rel=()=>{if(grab)grab.va=grab.vx*.02;grab=null;floor.style.touchAction="";};
+floor.addEventListener("pointerup",rel);floor.addEventListener("pointercancel",rel);
+function step(quiet){
+  for(const b of bodies){if(b===grab)continue;b.vy+=.45;b.x+=b.vx;b.y+=b.vy;b.a+=b.va;
+    if(b.y>FY-b.r*.8){b.y=FY-b.r*.8;b.vy*=-.4;b.vx*=.9;b.va=b.vx*.03;}
+    if(b.x<b.r){b.x=b.r;b.vx*=-.6;}if(b.x>FW-b.r){b.x=FW-b.r;b.vx*=-.6;}if(b.y<b.r){b.y=b.r;b.vy*=-.5;}}
+  for(let i=0;i<bodies.length;i++)for(let j=i+1;j<bodies.length;j++){const a=bodies[i],b=bodies[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,m=(a.r+b.r)*.8;
+    if(d<m){const o=(m-d)/2,nx=dx/d,ny=dy/d;if(a!==grab){a.x-=nx*o;a.y-=ny*o;}if(b!==grab){b.x+=nx*o;b.y+=ny*o;}}}
+  if(quiet)return;
+  ctx.clearRect(0,0,FW,FH);
+  for(const b of bodies){ctx.save();ctx.translate(b.x,FY);ctx.scale(b.r/50,.1);ctx.fillStyle="#0000001c";ctx.beginPath();ctx.arc(0,0,55,0,7);ctx.fill();ctx.restore();
+    ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.a);ctx.scale(b.r/50,b.r/50);ctx.fillStyle=b.c;ctx.fill(AST);ctx.restore();}
+}
+for(let i=0;i<180;i++)step(true);
+let fvis=false;new IntersectionObserver(es=>{fvis=es[0].isIntersecting;}).observe(floor);
+(function loop(){requestAnimationFrame(loop);if(fvis)step(false);})();
+step(false);}}
+
+/* ===== a little life ===== */
+{
+const svgMark='<svg viewBox="-55 -55 110 110" aria-hidden="true"><path fill="currentColor" d="'+D+'"/></svg>';
+// tiny spinning mark after section titles
+document.querySelectorAll(".head h2, .prose > h2, .screens h2").forEach(h=>{const s=document.createElement("span");s.className="tick";s.setAttribute("aria-hidden","true");s.innerHTML=svgMark;h.appendChild(s);});
+// faint marks in the margins, drifting with the scroll
+const decos=[];
+document.querySelectorAll("main section").forEach((sec,i)=>{
+  [[i%2?"-60px":"auto",i%2?"auto":"-50px","8%",180+(i*37)%90],[i%2?"auto":"-40px",i%2?"-30px":"auto","62%",90+(i*53)%60]].forEach(([l,r,t,sz],k)=>{
+    const d=document.createElement("span");d.className="deco";d.innerHTML=svgMark;
+    Object.assign(d.style,{left:l,right:r,top:t,width:sz+"px",height:sz+"px"});d.style.setProperty("--spin",(50+k*30+i*7)+"s");
+    if(k)d.querySelector("svg").style.animationDirection="reverse";
+    sec.appendChild(d);decos.push({el:d,f:.06+k*.05});});
+});
+// reading line + parallax
+const hdr=document.getElementById("hdr");
+function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;if(hdr)hdr.style.setProperty("--read",max>0?scrollY/max:0);
+  if(reduce)return;for(const d of decos){const r=d.el.parentNode.getBoundingClientRect();d.el.style.transform=`translateY(${(r.top+r.height/2-innerHeight/2)*-d.f}px)`;}}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+// rise in on view; anything already on screen stays put
+if("IntersectionObserver" in window&&!reduce){
+  const els=[...document.querySelectorAll("main section .head, main section .txt > *, .col, .contact > *, .prose > *, .spec, .nextlink, .titlebar > *")];
+  els.forEach(e=>{e.classList.add("rise");const r=e.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)e.classList.add("risen");});
+  document.documentElement.classList.add("rise-on");
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("risen");io.unobserve(en.target);}}),{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+  els.forEach(e=>{if(!e.classList.contains("risen"))io.observe(e);});
+}
+}
+
+/* ===== about: the card reveal ===== */
+{
+const pc=document.getElementById("pcard"),gyro=document.getElementById("gyro"),cw=document.getElementById("cardwrap"),run=document.getElementById("run"),story=document.getElementById("story");
+const items=[...story.querySelectorAll(".s-item")];
+// every visit starts with the card hidden
+let locked=true;
+function setLocked(on){
+  locked=on;pc.classList.toggle("locked",on);gyro.classList.toggle("locked",on);
+  document.documentElement.classList.toggle("lock",on&&wide());
+  pc.setAttribute("aria-label",on?"Reveal Andre's player card":"Andre's player card. Activate to flip it over.");
+  if(!on)onScroll();
+}
+const wide=()=>innerWidth>860;
+setLocked(locked);
+if(locked)scrollTo(0,0);
+
+/* confetti: asterisks and paper bits */
+const cv=document.getElementById("confetti"),cx=cv.getContext("2d");let parts=[],raf=0;
+function burst(){
+  if(reduce)return;
+  const dpr=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  const r=pc.getBoundingClientRect(),ox=r.left+r.width/2,oy=r.top+r.height*.45;
+  const cols=["#ff5b1f","#ff5b1f","#151515","#8d8b85","#ffffff","#1f4fa8","#d5d4cf"];
+  for(let i=0;i<170;i++){const a=Math.random()*Math.PI*2,sp=6+Math.random()*13;
+    parts.push({x:ox+(Math.random()-.5)*r.width*.6,y:oy+(Math.random()-.5)*r.height*.4,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-7,rot:Math.random()*6,vr:(Math.random()-.5)*.4,
+      s:6+Math.random()*10,c:cols[i%cols.length],ast:i%3===0,life:0,max:110+Math.random()*70,flip:Math.random()*6});}
+  if(!raf)raf=requestAnimationFrame(tick);
+}
+function tick(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  parts=parts.filter(p=>p.life<p.max);
+  for(const p of parts){p.life++;p.vy+=.32;p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;p.flip+=.15;
+    const fade=Math.min(1,(p.max-p.life)/30);cx.globalAlpha=fade;cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.fillStyle=p.c;
+    if(p.ast){cx.scale(p.s/45,p.s/45);cx.fill(AST);}else{cx.scale(1,Math.abs(Math.cos(p.flip)));cx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);}
+    cx.restore();}
+  cx.globalAlpha=1;
+  raf=parts.length?requestAnimationFrame(tick):0;
+}
+
+/* click: reveal the first time, flip after that */
+pc.addEventListener("click",()=>{
+  if(locked){
+    pc.classList.add("shake");
+    setTimeout(()=>{pc.classList.remove("shake");setLocked(false);pc.classList.add("pop");burst();
+      setTimeout(()=>pc.classList.remove("pop"),750);},reduce?0:620);
+    return;
+  }
+  pc.classList.toggle("flip");
+  pc.classList.remove("sweep");void pc.offsetWidth;pc.classList.add("sweep");
+});
+
+/* gyro: the card tilts toward the pointer */
+if(!reduce){
+  gyro.addEventListener("pointermove",e=>{if(locked)return;const r=gyro.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    pc.style.transition="transform .25s ease-out";pc.style.transform=`rotateX(${-y*16}deg) rotateY(${x*18}deg)`;
+    pc.style.setProperty("--gx",(x+.5)*100+"%");pc.style.setProperty("--gy",(y+.5)*100+"%");
+    pc.style.setProperty("--hx",(50+x*90)+"%");pc.style.setProperty("--hy",(50+y*90)+"%");pc.style.setProperty("--ho",".55");});
+  gyro.addEventListener("pointerleave",()=>{pc.style.transition="transform .9s cubic-bezier(.2,.8,.2,1)";pc.style.transform="";pc.style.removeProperty("--hx");pc.style.removeProperty("--hy");pc.style.removeProperty("--ho");});
+}
+
+/* scrolling plays the scene: the card slides left, the story arrives */
+function onScroll(){
+  if(!wide()){cw.style.transform="";items.forEach(i=>i.classList.toggle("on",!locked));story.style.pointerEvents=locked?"none":"auto";return;}
+  const r=run.getBoundingClientRect(),span=r.height-(innerHeight-64);
+  const p=Math.min(1,Math.max(0,-r.top/span));
+  const e=reduce?(p>.05?1:0):Math.min(1,Math.max(0,(p-.04)/.42));
+  const k=e<.5?4*e*e*e:1-Math.pow(-2*e+2,3)/2;
+  const card=cw.getBoundingClientRect().width,stageW=innerWidth;
+  const leftX=-(stageW/2-card/2-Math.max(stageW*.05,16))*0.98;
+  cw.style.transform=`translate(calc(-50% + ${leftX*k}px),-50%) scale(${1-.12*k})`;
+  story.style.pointerEvents=k>.6?"auto":"none";
+  items.forEach((it,i)=>it.classList.toggle("on",!locked&&p>.16+i*.07));
+}
+addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",()=>{document.documentElement.classList.toggle("lock",locked&&wide());onScroll();});
+onScroll();
+}
+
+}
+</script>
 </body>
 </html>
